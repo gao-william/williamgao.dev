@@ -21,7 +21,6 @@
           <a href="index.html">Home</a>
           <a aria-current="page" href="projects.html">Projects</a>
           <a href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-          <a href="https://github.com/gao-william">GitHub</a>
           <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
           <a href="mailto:williamgao101@gmail.com">Email</a>
           <button id="theme-toggle" type="button" aria-label="Switch to light mode">Light</button>
@@ -34,9 +33,8 @@
         <p class="page-kicker">C security project · September-December 2025</p>
         <h1>File metadata ledger CLI &amp; tamper-evident history</h1>
         <p class="page-intro">
-          I developed a case-sensitive command parser into an in-memory audit ledger that chains
-          every valid command to the entry before it, detects altered history, separates hashing
-          into a runtime-loaded DLL, and exposes the parser through a Windows TCP server.
+          Built a case-sensitive command parser, tamper-evident in-memory ledger, runtime-loaded
+          hash DLL, and single-client Windows TCP service.
         </p>
       </header>
 
@@ -79,14 +77,12 @@
           <section id="overview">
             <h2>Project overview</h2>
             <p>
-              The project grew through functional milestones rather than a single rewrite. I kept
-              the same FML command grammar while adding state, integrity verification, modular
-              hashing, and network access. That progression let me test each new responsibility
-              against behavior that already worked.
+                I extended one FML command grammar in steps: valid-command parsing, in-memory
+                history, chained integrity checks, modular hashing, and network access. Each stage
+                was tested against behavior that already worked.
             </p>
             <p>
-              The final repository contains the C parser/server, the hash DLL project, and the
-              Python test clients used during the later exploit-development work.
+                The final repository contains the C parser/server, hash DLL, and Python test clients.
               <a href="https://github.com/gao-william/csec201-fml-parser/blob/main/FMLParser/fml_parser.c">View the final parser source on GitHub →</a>
             </p>
           </section>
