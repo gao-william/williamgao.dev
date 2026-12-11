@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An internal question-answering application that retrieves source-backed passages from employee policy and benefits documents." />
+    <title>Privacy-focused HR knowledge assistant | William Gao</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="name" href="index.html">William Gao</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="experience.html">Experience</a>
+          <a aria-current="page" href="projects.html">Projects</a>
+          <a href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
+          <a href="mailto:williamgao101@gmail.com">Email</a>
+          <button id="theme-toggle" type="button" aria-label="Switch to light mode">Light</button>
+        </div>
+      </nav>
+    </header>
+    <main class="page wrap project-detail" id="content">
+      <header class="page-header project-header">
+        <p class="page-kicker">Professional project · Fall 2026</p>
+        <h1>Privacy-focused HR knowledge assistant</h1>
+        <p class="page-intro">An internal question-answering application that retrieves source-backed passages from employee policy and benefits documents.</p>
+      </header>
+      <dl class="project-facts" aria-label="Key facts">
+        <div><dt>Role</dt><dd>Application and security design</dd></div>
+        <div><dt>Stack</dt><dd>Python, FastAPI, JavaScript, SQLite</dd></div>
+        <div><dt>AI approach</dt><dd>Local extractive NLP</dd></div>
+        <div><dt>Security</dt><dd>Authentication, authorization, data protection</dd></div>
+      </dl>
+      <div class="project-layout">
+        <aside class="project-toc" aria-label="On this page">
+          <p>On this page</p>
+          <nav><a href="#section-1">Project overview</a>
+            <a href="#section-2">Architecture and retrieval</a>
+            <a href="#section-3">Security engineering</a>
+            <a href="#section-4">Validation and status</a></nav>
+        </aside>
+        <article class="case-study">
+          <section id="section-1"><h2>Project overview</h2><p>I collaborated with another developer to create an employee-facing knowledge assistant and an HR administration workspace. I directed AI-assisted application development, owned security requirements and the user interface, and integrated and evaluated model improvements contributed by my teammate.</p></section>
+          <section id="section-2"><h2>Architecture and retrieval</h2><p>The system used hybrid keyword and semantic search, neural re-ranking, and extractive answers with source citations. Local inference avoided external AI APIs at runtime. The administrative workspace supported document management, review feedback, and usage monitoring.</p></section>
+          <section id="section-3"><h2>Security engineering</h2><p>I designed role-based access controls, password and session protections, brute-force mitigation, sensitive-data redaction, audit logging, input validation, and release-integrity checks. Security and data-integrity reviews informed regression testing and remediation.</p></section>
+          <section id="section-4"><h2>Validation and status</h2><p>I tested account lifecycle and authorization behavior, evaluated retrieval performance, and validated model integration before release decisions. The application was functionally complete on a development workstation; production rollout and employee onboarding were not completed. Proprietary data and internal configurations are omitted.</p></section>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
