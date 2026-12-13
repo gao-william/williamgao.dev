@@ -29,18 +29,61 @@
       <header class="page-header project-header">
         <p class="page-kicker">Professional project · OGP · Fall 2026</p>
         <h1>Vendor questionnaire automation</h1>
-        <p class="page-intro">An internal tool for completing vendor questionnaires using previously approved answers.</p>
+        <p class="page-intro">Directed development of a privacy-focused application that retrieves historical answers, fills vendor questionnaires, and supports document review.</p>
       </header>
-      <div class="prose">
-        <section>
-          <h2>My contribution</h2>
-          <p>Directed AI-assisted development, including document processing, privacy controls, and a self-hosted document editor.</p>
-        </section>
-        <section>
-          <h2>Approach</h2>
-          <p>Local retrieval and learned ranking select historical answers for human review. The application was tested internally rather than deployed to a production server.</p>
-          <p><strong>Technologies:</strong> Python, FastAPI, SQLite, Docker</p>
-        </section>
+      <dl class="project-facts" aria-label="Project facts">
+        <div><dt>Focus</dt><dd>Secure document automation</dd></div>
+        <div><dt>Backend</dt><dd>Python / FastAPI</dd></div>
+        <div><dt>Document editing</dt><dd>Docker / ONLYOFFICE</dd></div>
+        <div><dt>Validation</dt><dd>531 passing tests</dd></div>
+      </dl>
+      <div class="project-layout">
+        <aside class="project-toc" aria-label="On this page">
+          <p>On this page</p>
+          <nav>
+            <a href="#overview">Project overview</a>
+            <a href="#security">Security and data protection</a>
+            <a href="#validation">Engineering and validation</a>
+            <a href="#skills">Skills demonstrated</a>
+          </nav>
+        </aside>
+        <article class="case-study">
+          <section id="overview">
+            <h2>Project overview</h2>
+            <p>The tool identifies questions in office documents, PDFs, and scanned inputs, selects source-backed answers using hybrid retrieval and learned ranking, and prepares supported formats for human review. I directed requirements, implementation decisions, and acceptance testing.</p>
+            <figure class="project-figure">
+              <img src="assets/vendor-example-portal.png"
+                alt="Synthetic supplier qualification questionnaire showing yes/no fields and text entries"
+                loading="lazy" />
+              <figcaption>Example input from the project's sample files: a fictional supplier portal with blank fields. This is a test input, not a screenshot of the OGP application or customer data.</figcaption>
+            </figure>
+          </section>
+
+          <section id="security">
+            <h2>Security and data protection</h2>
+            <p>Designed local-only processing, sensitive-data redaction, signed document integration, cross-site request protection, and source-control leak prevention. The application retrieves existing answers rather than inventing company statements.</p>
+          </section>
+
+          <section id="validation">
+            <h2>Engineering and validation</h2>
+            <p>Integrated self-hosted document editing and guided benchmark-driven improvements. The internal development application was validated by 252 passing pytest checks and 279 browser checks.</p>
+          </section>
+          <section id="skills">
+            <h2>Skills demonstrated</h2>
+            <ul class="skill-tags" aria-label="Project skills">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>SQLite</li>
+              <li>Docker</li>
+              <li>ONLYOFFICE</li>
+              <li>Semantic search</li>
+              <li>Machine learning</li>
+              <li>OCR</li>
+              <li>JWT</li>
+              <li>Security testing</li>
+            </ul>
+          </section>
+        </article>
       </div>
       <nav class="project-pagination" data-project-pagination aria-label="Other projects"></nav>
     </main>

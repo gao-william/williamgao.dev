@@ -29,18 +29,55 @@
       <header class="page-header project-header">
         <p class="page-kicker">Professional project · OGP · Fall 2026</p>
         <h1>HR knowledge assistant</h1>
-        <p class="page-intro">An internal tool for finding answers in employee policies and benefits documents.</p>
+        <p class="page-intro">Designed and secured an internal knowledge application that retrieves answers directly from employee policy and benefits documents.</p>
       </header>
-      <div class="prose">
-        <section>
-          <h2>My contribution</h2>
-          <p>Designed application access controls, session protection, sensitive-data redaction, and audit logging. Directed AI-assisted development and tested security fixes.</p>
-        </section>
-        <section>
-          <h2>Approach</h2>
-          <p>Source-backed answers use local keyword and semantic search. The application was tested internally; production rollout was not completed.</p>
-          <p><strong>Technologies:</strong> Python, FastAPI, SQLite, local NLP</p>
-        </section>
+      <dl class="project-facts" aria-label="Project facts">
+        <div><dt>Focus</dt><dd>Application security</dd></div>
+        <div><dt>Backend</dt><dd>Python / FastAPI</dd></div>
+        <div><dt>Access control</dt><dd>Role-based access</dd></div>
+        <div><dt>Validation</dt><dd>20 findings remediated</dd></div>
+      </dl>
+      <div class="project-layout">
+        <aside class="project-toc" aria-label="On this page">
+          <p>On this page</p>
+          <nav>
+            <a href="#overview">Project overview</a>
+            <a href="#security">Security engineering</a>
+            <a href="#validation">Testing and integration</a>
+            <a href="#skills">Skills demonstrated</a>
+          </nav>
+        </aside>
+        <article class="case-study">
+          <section id="overview">
+            <h2>Project overview</h2>
+            <p>The application combines keyword and semantic search with neural re-ranking to find source-backed answers, using local NLP models instead of external AI APIs. I directed application development, security design, UI, and integration.</p>
+          </section>
+
+          <section id="security">
+            <h2>Security engineering</h2>
+            <p>Designed server-side RBAC, salted password hashing, revocable signed sessions, input validation, sensitive-data redaction, and audit logging. Directed security and data-integrity remediation and regression tests.</p>
+          </section>
+
+          <section id="validation">
+            <h2>Testing and integration</h2>
+            <p>Validated authorization and account lifecycle behavior, integrated teammate-contributed model improvements with integrity checks, and benchmarked retrieval on held-out questions. The application was tested on an internal development environment.</p>
+          </section>
+          <section id="skills">
+            <h2>Skills demonstrated</h2>
+            <ul class="skill-tags" aria-label="Project skills">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>SQLite</li>
+              <li>RBAC</li>
+              <li>scrypt</li>
+              <li>HMAC</li>
+              <li>Security regression testing</li>
+              <li>Local NLP</li>
+              <li>Audit logging</li>
+              <li>Data protection</li>
+            </ul>
+          </section>
+        </article>
       </div>
       <nav class="project-pagination" data-project-pagination aria-label="Other projects"></nav>
     </main>
