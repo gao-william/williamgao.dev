@@ -28,23 +28,25 @@
 
     <main class="page wrap" id="content">
       <header class="page-header project-index-header">
-        <p class="page-kicker">Projects</p>
-        <h1>Technical work</h1>
-        <p class="page-intro">Explore professional security engineering, independent labs, and coursework. Search by technology or filter by area of work.</p>
+        <h1>Projects</h1>
+        <p class="page-intro">Professional work, independent security labs, and coursework. Select a project to read the technical write-up.</p>
       </header>
 
-      <section class="project-tools" aria-label="Find projects" hidden><label for="project-search">Search projects</label><div class="project-search-row"><input id="project-search" type="search" placeholder="Try Python, SIEM, Docker..." /><button id="clear-search" type="button">Clear</button></div><div class="filter-row" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="professional" aria-pressed="false">Professional</button><button type="button" data-filter="security" aria-pressed="false">Security</button><button type="button" data-filter="infrastructure" aria-pressed="false">Infrastructure</button><button type="button" data-filter="development" aria-pressed="false">Development</button></div><p id="project-count" role="status"></p></section>
- <section class="project-list redesigned-list" aria-label="Project list">
- <article class="project-preview" data-category="professional security development"><div class="project-preview-label"><p>Application security · Professional</p><span class="project-date">Fall 2026</span></div><div class="project-preview-content"><h2>Secure vendor questionnaire automation</h2><p>Directed AI-assisted development of a local document automation system using hybrid retrieval, machine learning, and a self-hosted editor.</p><ul class="project-preview-meta" aria-label="Project technologies"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Local NLP</li></ul><a class="project-link" href="vendor-questionnaire-automation.html">Read case study →</a></div></article>
-<article class="project-preview" data-category="professional security development"><div class="project-preview-label"><p>Application security · Professional</p><span class="project-date">Fall 2026</span></div><div class="project-preview-content"><h2>Privacy-focused HR knowledge assistant</h2><p>Designed access controls, session protections, data redaction, audit logging and a source-backed knowledge assistant.</p><ul class="project-preview-meta" aria-label="Project technologies"><li>RBAC</li><li>Python</li><li>SQLite</li><li>Security testing</li></ul><a class="project-link" href="hr-knowledge-assistant.html">Read case study →</a></div></article>
-<article class="project-preview" data-category="professional infrastructure development"><div class="project-preview-label"><p>Automation · Professional</p><span class="project-date">Fall 2026</span></div><div class="project-preview-content"><h2>Enterprise IT project intake automation</h2><p>Automated structured IT project submissions and management review using Microsoft Forms, SharePoint and Power Automate.</p><ul class="project-preview-meta" aria-label="Project technologies"><li>Power Automate</li><li>SharePoint</li><li>Microsoft 365</li></ul><a class="project-link" href="it-project-intake.html">Read case study →</a></div></article>
+      <h2 class="project-group-title">Professional projects</h2>
+      <section class="project-list compact-project-list" aria-label="Professional projects">
+ <article class="project-preview" data-category="professional security development"><div class="project-preview-label"><p>Application security · Professional</p><span class="project-date">Fall 2026</span></div><div class="project-preview-content"><h3><a href="vendor-questionnaire-automation.html">Secure vendor questionnaire automation</a></h3><p>Directed AI-assisted development of a local document automation system using hybrid retrieval, machine learning, and a self-hosted editor.</p><ul class="project-preview-meta" aria-label="Project technologies"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Local NLP</li></ul></div></article>
+<article class="project-preview" data-category="professional security development"><div class="project-preview-label"><p>Application security · Professional</p><span class="project-date">Fall 2026</span></div><div class="project-preview-content"><h3><a href="hr-knowledge-assistant.html">Privacy-focused HR knowledge assistant</a></h3><p>Designed access controls, session protections, data redaction, audit logging and a source-backed knowledge assistant.</p><ul class="project-preview-meta" aria-label="Project technologies"><li>RBAC</li><li>Python</li><li>SQLite</li><li>Security testing</li></ul></div></article>
+<article class="project-preview" data-category="professional infrastructure development"><div class="project-preview-label"><p>Automation · Professional</p><span class="project-date">Fall 2026</span></div><div class="project-preview-content"><h3><a href="it-project-intake.html">Enterprise IT project intake automation</a></h3><p>Automated structured IT project submissions and management review using Microsoft Forms, SharePoint and Power Automate.</p><ul class="project-preview-meta" aria-label="Project technologies"><li>Power Automate</li><li>SharePoint</li><li>Microsoft 365</li></ul></div></article>
+        </section>
+      <h2 class="project-group-title">Independent and academic projects</h2>
+      <section class="project-list compact-project-list" aria-label="Independent and academic projects">
         <article class="project-preview" data-category="security infrastructure">
           <div class="project-preview-label">
             <p>Detection engineering</p>
             <span class="project-date">Aug 2026 - Present</span>
           </div>
           <div class="project-preview-content">
-            <h2>Detection engineering &amp; incident response homelab</h2>
+            <h3><a href="detection-engineering-ir-homelab.html">Detection engineering &amp; incident response homelab</a></h3>
             <p>
               Built a segmented VMware environment with pfSense, Active Directory, endpoint
               auditing, Sysmon, and Wazuh. The final validation traced a controlled Windows file
@@ -56,7 +58,7 @@
               <li>Active Directory</li>
               <li>pfSense</li>
             </ul>
-            <a class="project-link" href="detection-engineering-ir-homelab.html">Explore more &rarr;</a>
+            
           </div>
         </article>
 
@@ -66,7 +68,7 @@
             <span class="project-date">April 2026</span>
           </div>
           <div class="project-preview-content">
-            <h2>SystemBC malware analysis</h2>
+            <h3><a href="systembc-malware-analysis.html">SystemBC malware analysis</a></h3>
             <p>
               Analyzed a SystemBC sample across static tools, controlled execution, disassembly,
               and live debugging. The investigation traced persistence-related code, scheduled-task
@@ -78,7 +80,7 @@
               <li>Process Monitor</li>
               <li>Malware analysis</li>
             </ul>
-            <a class="project-link" href="systembc-malware-analysis.html">Explore more →</a>
+            
           </div>
         </article>
 
@@ -88,7 +90,7 @@
             <span class="project-date">Dec 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>Stack-based buffer overflow to RCE</h2>
+            <h3><a href="stack-buffer-overflow.html">Stack-based buffer overflow to RCE</a></h3>
             <p>
               Analyzed an unsafe string copy in a 32-bit Windows server, established control of
               EIP, identified a reliable control-flow redirection instruction, and constructed a
@@ -100,7 +102,7 @@
               <li>x86 stack analysis</li>
               <li>Exploit mitigations</li>
             </ul>
-            <a class="project-link" href="stack-buffer-overflow.html">Explore more →</a>
+            
           </div>
         </article>
 
@@ -110,7 +112,7 @@
             <span class="project-date">Sep 2025 - Dec 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>File metadata ledger CLI</h2>
+            <h3><a href="file-metadata-ledger.html">File metadata ledger CLI</a></h3>
             <p>
               Built a C command parser that records valid operations in an in-memory linked
               ledger, chains each entry to the preceding hash, detects simulated tampering,
@@ -122,7 +124,7 @@
               <li>Hash chaining</li>
               <li>Winsock</li>
             </ul>
-            <a class="project-link" href="file-metadata-ledger.html">Explore more →</a>
+            
           </div>
         </article>
 
@@ -132,7 +134,7 @@
             <span class="project-date">Sep 2025 - Dec 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>Windows domain services &amp; automation</h2>
+            <h3><a href="windows-domain-automation.html">Windows domain services &amp; automation</a></h3>
             <p>
               Built and administered a small Windows/Linux enterprise environment across a
               connected six-lab series. The work covered Active Directory, DNS, DHCP, Group
@@ -145,7 +147,7 @@
               <li>Windows Server</li>
               <li>Rocky Linux</li>
             </ul>
-            <a class="project-link" href="windows-domain-automation.html">Explore more →</a>
+            
           </div>
         </article>
 
@@ -155,7 +157,7 @@
             <span class="project-date">Sep 2025 - Nov 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>Systems &amp; security scripting</h2>
+            <h3><a href="systems-security-scripting.html">Systems &amp; security scripting</a></h3>
             <p>
               Built four Linux-focused Python utilities for network diagnostics, system
               inventory, symbolic-link management, and failed-login analysis. Each script turns
@@ -167,7 +169,7 @@
               <li>Network diagnostics</li>
               <li>Log analysis</li>
             </ul>
-            <a class="project-link" href="systems-security-scripting.html">Explore more →</a>
+            
           </div>
         </article>
 
@@ -177,7 +179,7 @@
             <span class="project-date">Oct 2024 - Dec 2024</span>
           </div>
           <div class="project-preview-content">
-            <h2>Brick Wall Cyber</h2>
+            <h3><a href="vulnerability-assessment.html">Brick Wall Cyber</a></h3>
             <p>
               Assessed a simulated managed security provider from its asset inventory and network
               diagram. The work covered STRIDE threat modeling, CVSS interpretation, business-risk
@@ -189,11 +191,11 @@
               <li>NIST NVD</li>
               <li>Risk assessment</li>
             </ul>
-            <a class="project-link" href="vulnerability-assessment.html">Explore more →</a>
+            
           </div>
         </article>
       </section>
-      <p id="no-projects" hidden>No projects match your search. Try another term or clear the filters.</p>
+      
     </main>
 
   <footer class="site-footer wrap"><span>William Gao · Cybersecurity portfolio</span><a href="#content">Back to top ↑</a></footer>
