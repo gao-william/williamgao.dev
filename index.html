@@ -30,61 +30,63 @@
       </nav>
     </header>
 
-    <main class="wrap recruiter-home" id="content">
-      <section class="profile-intro" aria-labelledby="name-heading">
-        <h1 id="name-heading">William Gao</h1>
-        <p class="profile-subtitle">Cybersecurity student at Rochester Institute of Technology</p>
-        <p class="profile-summary">
-          I have professional experience in application security, enterprise IT, and secure AI
-          development. My interests include cloud and application security, detection engineering,
-          and security automation.
+    <main class="wrap home" id="content">
+      <section class="intro">
+        <p class="label">Cybersecurity student @ RIT · Expected May 2028</p>
+        <h1>William Gao</h1>
+        <p class="intro-copy">
+          I’m a cybersecurity student at RIT with professional experience as a Cybersecurity
+          Intern at Optical Gaging Products.
         </p>
-        <p class="profile-note">B.S. in Cybersecurity · Expected May 2028 · Rochester, NY</p>
-        <p class="profile-links">
-          <a class="resume-link" href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">View resume <span aria-hidden="true">↗</span></a>
-          <a href="mailto:williamgao101@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
-          <a href="https://github.com/gao-william">GitHub</a>
+        <p class="availability">Seeking cybersecurity internship opportunities.</p>
+        <p class="intro-links">
+          <a href="experience.html">Experience →</a>
+          <a href="projects.html">Projects →</a>
+          <a href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+          <a href="mailto:williamgao101@gmail.com">Contact me →</a>
         </p>
       </section>
 
-      <section class="recruiter-section" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <div class="role-heading">
-          <div><h3>Cybersecurity Intern</h3><p>Optical Gaging Products · Rochester, NY</p></div>
-          <span class="entry-date">Sep 2026 – Jan 2027 (scheduled)</span>
+      <section class="terminal-note" aria-label="Areas of interest">
+        <p><span>$</span> cat interests.txt</p>
+        <p class="terminal-output">cloud and application security</p>
+        <p class="terminal-output">security monitoring and analysis</p>
+        <p class="terminal-output">security automation</p>
+      </section>
+
+      <section class="home-about" id="about" aria-labelledby="about-heading">
+        <div class="home-about-copy">
+          <p class="label">About</p>
+          <h2 id="about-heading">A little about me</h2>
+          <p>
+            My work includes secure application development, enterprise IT, detection
+            engineering, and malware analysis.
+          </p>
         </div>
-        <ul class="experience-points">
-          <li>Supported a five-building campus as part of a two-person on-site IT team; administered Active Directory, Microsoft 365, Sophos endpoint security, servers, and VMware vSphere.</li>
-          <li>Directed development and security design of two internal AI-assisted applications, focusing on authentication, authorization, data protection, and security testing.</li>
-          <li>Investigated enterprise integration and network issues; automated IT project intake with Power Automate and SharePoint.</li>
-        </ul>
-        <a class="detail-link" href="experience.html">More about my internship →</a>
-      </section>
 
-      <section class="recruiter-section" aria-labelledby="selected-heading">
-        <div class="section-heading"><h2 id="selected-heading">Selected projects</h2><a href="projects.html">All projects →</a></div>
-        <ul class="selected-work">
-          <li><h3><a href="hr-knowledge-assistant.html">HR knowledge assistant</a></h3><p>Application security, role-based access, local NLP, and sensitive-data protection.</p></li>
-          <li><h3><a href="vendor-questionnaire-automation.html">Vendor questionnaire automation</a></h3><p>Privacy-focused document automation, Python, hybrid retrieval, and Docker.</p></li>
-          <li><h3><a href="detection-engineering-ir-homelab.html">Detection engineering &amp; incident response homelab</a></h3><p>Wazuh SIEM, Sysmon, pfSense, custom detection rules, and endpoint telemetry.</p></li>
-          <li><h3><a href="systembc-malware-analysis.html">SystemBC malware analysis</a></h3><p>Static and dynamic malware analysis, reverse engineering, and debugger validation.</p></li>
-        </ul>
-      </section>
-
-      <section class="recruiter-section" aria-labelledby="skills-heading">
-        <h2 id="skills-heading">Technical skills</h2>
-        <dl class="compact-skills">
-          <div><dt>Application security</dt><dd>RBAC, JWT, HMAC, scrypt, CSRF/XSS mitigation, security regression testing</dd></div>
-          <div><dt>Security operations</dt><dd>Sophos, Wazuh SIEM, Sysmon, MITRE ATT&amp;CK, log analysis</dd></div>
-          <div><dt>Infrastructure</dt><dd>Active Directory, Microsoft 365, VMware vSphere, Docker, Windows Server, Linux, AWS fundamentals</dd></div>
-          <div><dt>Networking</dt><dd>pfSense, Fortinet VPN, Wireshark, Scapy, TCP/IP, VLANs, DNS</dd></div>
-          <div><dt>Development</dt><dd>Python, PowerShell, C, Java, JavaScript, SQL, FastAPI, Git, pytest</dd></div>
-          <div><dt>Reverse engineering &amp; AI</dt><dd>IDA, x32dbg, x86 assembly, static and dynamic analysis, local NLP, semantic search</dd></div>
+        <dl class="home-about-details">
+          <div>
+            <dt>Education</dt>
+            <dd>Rochester Institute of Technology<br />B.S. in Cybersecurity · Expected May 2028</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>Cybersecurity Intern · Optical Gaging Products<br />Sep 2026 – Jan 2027 (scheduled)</dd>
+          </div>
+          <div>
+            <dt>Tools and languages</dt>
+            <dd>Python, PowerShell, Active Directory, Sophos, Wazuh, Docker, and Git</dd>
+          </div>
+          <div>
+            <dt>Profiles</dt>
+            <dd class="home-profile-links">
+                  <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
+            </dd>
+          </div>
         </dl>
       </section>
+
     </main>
 
-  <footer class="site-footer wrap"><span>William Gao · Cybersecurity portfolio</span><a href="#content">Back to top ↑</a></footer>
   </body>
 </html>
