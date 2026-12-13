@@ -27,62 +27,39 @@
     </header>
     <main class="page wrap project-detail" id="content">
       <header class="page-header project-header">
-        <p class="page-kicker">Professional project · OGP · Fall 2026</p>
+        <p class="page-kicker">Professional project · Optical Gaging Products · Fall 2026</p>
         <h1>Vendor questionnaire automation</h1>
-        <p class="page-intro">Directed development of a privacy-focused application that retrieves historical answers, fills vendor questionnaires, and supports document review.</p>
+        <p class="page-intro">Designed and directed development of an internal application that fills supplier questionnaires from trusted historical answers, with secure document editing and human review.</p>
       </header>
       <dl class="project-facts" aria-label="Project facts">
-        <div><dt>Focus</dt><dd>Secure document automation</dd></div>
-        <div><dt>Backend</dt><dd>Python / FastAPI</dd></div>
-        <div><dt>Document editing</dt><dd>Docker / ONLYOFFICE</dd></div>
+        <div><dt>Stack</dt><dd>Python, FastAPI, SQLite</dd></div>
+        <div><dt>Retrieval</dt><dd>Local ML / hybrid search</dd></div>
+        <div><dt>Documents</dt><dd>Word, Excel, PDF</dd></div>
         <div><dt>Validation</dt><dd>531 passing tests</dd></div>
       </dl>
       <div class="project-layout">
-        <aside class="project-toc" aria-label="On this page">
-          <p>On this page</p>
-          <nav>
-            <a href="#overview">Project overview</a>
-            <a href="#security">Security and data protection</a>
-            <a href="#validation">Engineering and validation</a>
-            <a href="#skills">Skills demonstrated</a>
-          </nav>
-        </aside>
+        <aside class="project-toc" aria-label="On this page"><p>On this page</p><nav>
+          <a href="#overview">Application overview</a>
+          <a href="#workspace">Document workspace</a>
+          <a href="#retrieval">Local AI and knowledge management</a>
+          <a href="#security">Security engineering</a>
+          <a href="#validation">Testing and measurable results</a>
+          <a href="#skills">Skills demonstrated</a></nav></aside>
         <article class="case-study">
-          <section id="overview">
-            <h2>Project overview</h2>
-            <p>The tool identifies questions in office documents, PDFs, and scanned inputs, selects source-backed answers using hybrid retrieval and learned ranking, and prepares supported formats for human review. I directed requirements, implementation decisions, and acceptance testing.</p>
-            <figure class="project-figure">
-              <img src="assets/vendor-example-portal.png"
-                alt="Synthetic supplier qualification questionnaire showing yes/no fields and text entries"
-                loading="lazy" />
-              <figcaption>Example input from the project's sample files: a fictional supplier portal with blank fields. This is a test input, not a screenshot of the OGP application or customer data.</figcaption>
-            </figure>
-          </section>
+          <section id="overview"><h2>Application overview</h2><p>Customers send supplier forms in many layouts. I designed the workflow, application security and data-handling requirements, and directed implementation with an AI coding assistant. The tool identifies questions, retrieves existing answers, fills a copy of the document and routes uncertain fields to review.</p><figure class="project-figure"><a href="assets/vendor-demo-fill.png" target="_blank" rel="noopener"><img src="assets/vendor-demo-fill.png" alt="Questionnaire Assistant upload page with supported formats and recent forms" loading="lazy" /></a><figcaption>Actual application in demo mode with fictional forms and data. The user can upload a document or paste portal questions. <a href="assets/vendor-demo-fill.png" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure></section>
 
-          <section id="security">
-            <h2>Security and data protection</h2>
-            <p>Designed local-only processing, sensitive-data redaction, signed document integration, cross-site request protection, and source-control leak prevention. The application retrieves existing answers rather than inventing company statements.</p>
-          </section>
+          <section id="workspace"><h2>Document workspace</h2><p>The review workspace presents the original form alongside a question outline, field status, source inspector and editing tools. Word and Excel output preserve document structure; PDF layout analysis locates text fields and checkboxes. Scans and screenshots can be processed as question inputs.</p><figure class="project-figure"><a href="assets/vendor-demo-word.png" target="_blank" rel="noopener"><img src="assets/vendor-demo-word.png" alt="Word questionnaire with populated fields, question outline and review panel" loading="lazy" /></a><figcaption>Word workspace: completed answers are highlighted and remaining fields are marked for review. <a href="assets/vendor-demo-word.png" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure><figure class="project-figure"><a href="assets/vendor-demo-excel.png" target="_blank" rel="noopener"><img src="assets/vendor-demo-excel.png" alt="Excel questionnaire with populated spreadsheet cells and review outline" loading="lazy" /></a><figcaption>Excel workspace: answers are written into the original spreadsheet layout. <a href="assets/vendor-demo-excel.png" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure></section>
 
-          <section id="validation">
-            <h2>Engineering and validation</h2>
-            <p>Integrated self-hosted document editing and guided benchmark-driven improvements. The internal development application was validated by 252 passing pytest checks and 279 browser checks.</p>
-          </section>
-          <section id="skills">
-            <h2>Skills demonstrated</h2>
-            <ul class="skill-tags" aria-label="Project skills">
-              <li>Python</li>
-              <li>FastAPI</li>
-              <li>SQLite</li>
-              <li>Docker</li>
-              <li>ONLYOFFICE</li>
-              <li>Semantic search</li>
-              <li>Machine learning</li>
-              <li>OCR</li>
-              <li>JWT</li>
-              <li>Security testing</li>
-            </ul>
-          </section>
+          <section id="retrieval"><h2>Local AI and knowledge management</h2><p>The system combines TF-IDF and two local embedding models, groups equivalent historical answers and scores candidates with a gradient-boosted classifier. A SQLite FTS5/BM25 index and vector search support the document library. Verified facts take priority; low-confidence answers are suggested rather than automatically written.</p><figure class="project-figure"><a href="assets/vendor-demo-knowledge.png" target="_blank" rel="noopener"><img src="assets/vendor-demo-knowledge.png" alt="Knowledge library with document ingestion and indexed sample passages" loading="lazy" /></a><figcaption>The knowledge base supports ingestion, document search and review of indexed sources. All shown records are synthetic. <a href="assets/vendor-demo-knowledge.png" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure></section>
+
+          <section id="security"><h2>Security engineering</h2><p>My security design kept data and inference local. I specified signed, expiring document links, JWT-protected editor callbacks, cross-site request protections, brute-force mitigation, and source-control leak prevention. Sensitive values are removed before indexing and tracked through salted fingerprints.</p><p>Signature, banking, tax and login fields are excluded from automatic completion. The inspector exposes uncertain or unavailable answers for human review instead of inventing information.</p><figure class="project-figure"><a href="assets/vendor-demo-inspector.png" target="_blank" rel="noopener"><img src="assets/vendor-demo-inspector.png" alt="Field inspector showing a question requiring human input, with missing source and blank sensitive fields" loading="lazy" /></a><figcaption>Review controls distinguish ready fields from fields needing input. Sensitive payment and signature fields remain blank. <a href="assets/vendor-demo-inspector.png" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure></section>
+
+          <section id="validation"><h2>Testing and measurable results</h2><p>I used repeatable benchmarks, manual acceptance testing and automated regression suites to evaluate changes. The figures below come from the repository's documented development tests, not from the small demo dataset.</p><div class="table-scroll" tabindex="0" aria-label="Scrollable technical results"><table class="plain-table"><thead><tr><th scope="col">Measure</th><th scope="col">Verified result</th></tr></thead><tbody><tr><td>Historical answer corpus</td><td>Approximately 36,000 Q&amp;A pairs across 1,370 forms</td></tr>
+<tr><td>Written-answer accuracy</td><td>48% → 60% (188-form leave-one-out benchmark)</td></tr>
+<tr><td>Field detection</td><td>Word ~98%; Excel ~97–99%; fillable PDF ~98%</td></tr>
+<tr><td>Checkbox save latency</td><td>~3.0 s → 0.6 s on an 18-page PDF</td></tr>
+<tr><td>Automated testing</td><td>252 pytest + 279 browser checks, passing Dec 4, 2026</td></tr></tbody></table></div><figure class="project-figure"><a href="assets/vendor-demo-admin.png" target="_blank" rel="noopener"><img src="assets/vendor-demo-admin.png" alt="Demo administration dashboard with usage, corrections and knowledge overview" loading="lazy" /></a><figcaption>Administration view for monitoring form activity, corrections and knowledge-base changes. Metrics displayed are fictional demo activity. <a href="assets/vendor-demo-admin.png" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure></section>
+          <section id="skills"><h2>Skills demonstrated</h2><ul class="skill-tags" aria-label="Project skills"><li>Python</li><li>FastAPI</li><li>SQLite / FTS5</li><li>JavaScript</li><li>Docker</li><li>ONLYOFFICE</li><li>OOXML</li><li>PDF layout analysis</li><li>OCR</li><li>Hybrid retrieval</li><li>Gradient boosting</li><li>JWT</li><li>HMAC</li><li>Sensitive-data redaction</li><li>Regression testing</li></ul></section>
         </article>
       </div>
       <nav class="project-pagination" data-project-pagination aria-label="Other projects"></nav>
