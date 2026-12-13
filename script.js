@@ -27,8 +27,8 @@ themeToggle.addEventListener("click", () => {
 // Keep project pages in display order. Adding an entry enables the appropriate
 // previous/next link on neighboring project pages without showing dead buttons.
 const projectPages = [
-  { slug: "hr-knowledge-assistant", title: "HR knowledge assistant", href: "hr-knowledge-assistant.html" },
   { slug: "vendor-questionnaire-automation", title: "Vendor questionnaire automation", href: "vendor-questionnaire-automation.html" },
+  { slug: "hr-knowledge-assistant", title: "HR knowledge assistant", href: "hr-knowledge-assistant.html" },
   { slug: "it-project-intake", title: "IT project intake automation", href: "it-project-intake.html" },
   {
     slug: "detection-engineering-ir-homelab",
