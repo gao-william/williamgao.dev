@@ -29,11 +29,11 @@
       <header class="page-header project-header">
         <p class="page-kicker">Professional project · Optical Gaging Products · Fall 2026</p>
         <h1>HR knowledge assistant</h1>
-        <p class="page-intro">Designed and secured an internal employee question-answering application with source-backed responses, HR administration, and privacy-preserving local AI.</p>
+        <p class="page-intro">Designed and secured an internal employee knowledge assistant with local AI, source citations, HR administration, and role-based access.</p>
       </header>
       <dl class="project-facts" aria-label="Project facts">
         <div><dt>Stack</dt><dd>Python, FastAPI, SQLite</dd></div>
-        <div><dt>Architecture</dt><dd>Local extractive NLP</dd></div>
+        <div><dt>Knowledge base</dt><dd>76 PDFs / 5,649 passages</dd></div>
         <div><dt>Security</dt><dd>RBAC and session security</dd></div>
         <div><dt>Validation</dt><dd>20 findings remediated</dd></div>
       </dl>
@@ -46,7 +46,7 @@
           <a href="#validation">Evaluation and results</a>
           <a href="#skills">Skills demonstrated</a></nav></aside>
         <article class="case-study">
-          <section id="overview"><h2>Project overview</h2><p>The employee interface answers policy and benefits questions with a highlighted source passage, document name, year, page and direct document link. I owned application architecture, the user interface, HR administration, security and integration, using AI-assisted development.</p><p>HR staff manage documents, correct answers and review activity through a dedicated administrative workspace. The system quotes source material rather than generating new policy statements.</p></section>
+          <section id="overview"><h2>Project overview</h2><p>The employee interface answers policy and benefits questions with a highlighted source passage, document name, year, page and direct document link. I owned application architecture, the user interface, HR administration, security, and integration, using AI-assisted development. My work included designing the access-control model and directing security remediation.</p><p>HR staff manage documents, correct answers and review activity through a dedicated administrative workspace. The system quotes source material rather than generating new policy statements.</p></section>
 
           <section id="retrieval"><h2>How answers are retrieved</h2><p>Documents are parsed into passages with headings, table rows and page references. BM25 and local embeddings retrieve candidates; a cross-encoder re-ranks them and the system selects a source sentence or table row. Document versioning and authorized HR feedback improve answer selection.</p><figure class="project-figure"><a href="assets/hr-retrieval-pipeline.svg" target="_blank" rel="noopener"><img src="assets/hr-retrieval-pipeline.svg" alt="Architecture diagram of question processing, hybrid retrieval, neural re-ranking and cited answer" loading="lazy" /></a><figcaption>Architecture diagram based on the repository implementation, not an application screenshot. <a href="assets/hr-retrieval-pipeline.svg" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure></section>
 

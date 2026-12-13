@@ -913,3 +913,45 @@ p {
     scroll-behavior: auto;
   }
 }
+
+/* Portfolio refinements: preserve the original visual language, reduce navigation friction. */
+:root { --faint: #a0a39f; }
+[data-theme="light"] { --faint: #626762; }
+.home { padding-block: 76px 72px; }
+.terminal-note { margin-top: 46px; }
+.home-about { margin-top: 56px; padding-top: 32px; }
+.home-selected { list-style: none; margin: 0 0 18px; padding: 0; }
+.home-selected li { margin-bottom: 13px; }
+.home-selected a { font-size: .94rem; font-weight: 600; }
+.home-selected span { display: block; color: var(--muted); font-size: .82rem; }
+.project-index-header { margin-bottom: 34px; }
+.project-index-jump { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .88rem; }
+.project-list { scroll-margin-top: 90px; margin-bottom: 36px; }
+.project-group-heading { font-size: 1.25rem; margin: 0 0 15px; }
+.project-preview { padding-block: 22px 24px; gap: 28px; }
+.project-preview-content h3 { font-size: 1.3rem; margin-bottom: 9px; }
+.project-preview-content h3 a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); }
+.project-preview-content h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.project-preview-content > p { font-size: .94rem; margin-bottom: 10px; }
+.project-preview-meta { margin: 0; }
+.experience-page .prose { max-width: 850px; }
+.experience-page .work-list { margin-top: 12px; }
+.experience-page .prose section + section { margin-top: 34px; padding-top: 28px; }
+@media (max-width: 850px) {
+  .site-header { position: static; }
+  .nav { flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 12px; min-height: 0; }
+  .nav-links { width: 100%; flex-wrap: wrap; overflow: visible; white-space: normal; gap: 8px 17px; }
+  .nav-links a, #theme-toggle { padding-block: 4px; }
+  .home { padding-block: 44px 54px; }
+  .terminal-note { margin-top: 32px; }
+  .home-about { margin-top: 38px; gap: 30px; }
+  .project-list, .case-study > section, .build-sequence { scroll-margin-top: 16px; }
+}
+@media (max-width: 700px) {
+  .page { padding-block: 40px 60px; }
+  .page-header, .project-header { margin-bottom: 30px; }
+  .project-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 32px; gap: 16px; }
+  .project-preview { gap: 8px; }
+  .project-preview-label .project-date { margin-top: 2px; }
+  .project-toc nav { gap: 8px 12px; }
+}

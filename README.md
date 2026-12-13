@@ -1,37 +1,25 @@
 # William Gao — Cybersecurity Portfolio
 
-A deliberately simple multi-page portfolio made with plain HTML, CSS, and JavaScript.
-
-The shared top navigation links to Home, Projects, William's resume, GitHub, LinkedIn, and email.
+A recruiter-first cybersecurity portfolio using static HTML, CSS and JavaScript. Preserve the original restrained visual design: typography, whitespace, simple links and technical evidence rather than marketing layouts.
 
 ## Pages
+- Home: short introduction, career focus, selected work, education and contact links.
+- Experience: professional accomplishments and internship projects.
+- Projects: professional, independent and academic work, with ten detailed case studies.
+- Resume: `assets/William-Gao-Resume.pdf`.
+- About: supplementary background.
 
-- `detection-engineering-ir-homelab.html` — segmented detection engineering and incident response homelab
-- `index.html` — introduction, background, education, technical focus, and profile links
-- `projects.html` — project index with short previews
-- `vulnerability-assessment.html` — full Brick Wall Cyber case study
-- `windows-domain-automation.html` — Windows/Linux domain services and automation case study
-- `systems-security-scripting.html` — Python systems and security scripting collection
-- `stack-buffer-overflow.html` — stack-based buffer overflow exploit-development case study
-- `file-metadata-ledger.html` — C parser, chained history, DLL, and TCP service case study
-- `systembc-malware-analysis.html` — static, dynamic, and debugger-assisted malware analysis case study
-- `about.html` — preserved standalone About page (not linked in the trial navigation)
+## Editorial standard
+- Lead with what William designed, administered, validated or improved. Quantify only documented outcomes.
+- Keep overview pages short; put technical decisions, screenshots, security controls, and measured results in project details.
+- Use the relevant project repositories and branches, including demo branches, as evidence.
+- Keep team attribution accurate. Avoid incidental team-size wording and unnecessary disclaimers, but do not claim unverified production deployment, model training or outcomes.
+- Only publish approved, sanitized materials. Application screenshots must use synthetic data; never copy private source code, credentials, company/customer records or real HR documents to this public repository. Obtain any necessary employer approval for branded screenshots.
+- Keep resume and site facts aligned; verify the resume PDF before replacing it.
 
-## Project content
-
-The Projects page currently links to seven detailed write-ups, led by a detection engineering and incident response homelab. Each project has its own section navigation and automatic previous/next project links.
-
-Profile details are populated from William's current resume, including education, expected
-graduation, email, GitHub, LinkedIn, technical areas, and career focus.
-
-Add each future project to `projects.html`, then create a separate detail page with section jump links and optional previous/next project navigation.
-
-## Local preview
-
-You can open `index.html` directly in a browser. If Python is installed, you can also run this command inside the folder:
-
-```powershell
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+## Maintenance and preview
+- Keep changes on the preview branch and review the Cloudflare preview before merging into main. Preserve recovery branches.
+- Check all local links, image paths, section anchors, alt text, mobile navigation, light/dark themes and PDF availability before approval. Static checks are not a substitute for desktop/mobile browser testing.
+- Update project index and the pagination array in `script.js` together.
+- For a local preview, extract the entire repository and run `python -m http.server 8000` from its root; open http://localhost:8000.
+- Cloudflare Workers serves the static site using `wrangler.jsonc`; `.assetsignore` limits the published assets.

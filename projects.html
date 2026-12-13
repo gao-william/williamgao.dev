@@ -28,27 +28,27 @@
 
     <main class="page wrap" id="content">
       <header class="page-header project-index-header">
-        <p class="page-kicker">Projects</p>
-        <h1>Technical work</h1>
-        <p class="page-intro">Internship projects, independent security labs, and coursework.</p>
+        <h1>Projects</h1>
+        <p class="page-intro">Professional projects, independent security labs, and coursework.</p>
+        <p class="project-index-jump"><a href="#professional">Professional</a><a href="#independent">Independent</a><a href="#coursework">Coursework</a></p>
       </header>
 
-      <section class="project-list" aria-label="Project list">
+      <section class="project-list" id="professional" aria-labelledby="professional-heading">
+        <h2 class="project-group-heading" id="professional-heading">Professional work</h2>
         <article class="project-preview">
           <div class="project-preview-label">
             <p>Secure application development</p>
             <span class="project-date">Fall 2026 · OGP</span>
           </div>
           <div class="project-preview-content">
-            <h2>Vendor questionnaire automation</h2>
-            <p>Designed a secure questionnaire workflow with local machine learning, document editing, and human review. Validated through 531 passing automated tests.</p>
+            <h3><a href="vendor-questionnaire-automation.html">Vendor questionnaire automation</a></h3>
+            <p>Designed a local AI document automation application with secure editing, source-backed answers, and human review. Validated with 531 passing automated tests.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>Python</li>
               <li>SQLite</li>
               <li>Docker</li>
               <li>Local NLP</li>
             </ul>
-            <a class="project-link" href="vendor-questionnaire-automation.html">Explore more →</a>
           </div>
         </article>
 
@@ -58,15 +58,14 @@
             <span class="project-date">Fall 2026 · OGP</span>
           </div>
           <div class="project-preview-content">
-            <h2>HR knowledge assistant</h2>
-            <p>Designed and secured an employee knowledge assistant with source-backed answers, HR administration, and local NLP. Directed remediation of 20 security and data-integrity findings.</p>
+            <h3><a href="hr-knowledge-assistant.html">HR knowledge assistant</a></h3>
+            <p>Secured an employee knowledge application with local NLP, role-based access, and revocable sessions. Directed remediation of 20 security and data-integrity findings.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>Python</li>
               <li>FastAPI</li>
               <li>RBAC</li>
               <li>Security testing</li>
             </ul>
-            <a class="project-link" href="hr-knowledge-assistant.html">Explore more →</a>
           </div>
         </article>
 
@@ -76,58 +75,53 @@
             <span class="project-date">Fall 2026 · OGP</span>
           </div>
           <div class="project-preview-content">
-            <h2>IT project intake automation</h2>
-            <p>Designed three Power Automate flows connecting structured project submissions, SharePoint records, and management review.</p>
+            <h3><a href="it-project-intake.html">IT project intake automation</a></h3>
+            <p>Automated structured IT project submissions and management review with Microsoft Forms, SharePoint, and Power Automate.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>Power Automate</li>
               <li>SharePoint</li>
               <li>Microsoft Forms</li>
             </ul>
-            <a class="project-link" href="it-project-intake.html">Explore more →</a>
           </div>
         </article>
+      </section>
 
+      <section class="project-list" id="independent" aria-labelledby="independent-heading">
+        <h2 class="project-group-heading" id="independent-heading">Independent lab</h2>
         <article class="project-preview">
           <div class="project-preview-label">
             <p>Detection engineering</p>
             <span class="project-date">Aug 2026 - Present</span>
           </div>
           <div class="project-preview-content">
-            <h2>Detection engineering &amp; incident response homelab</h2>
-            <p>
-              Built a segmented VMware environment with pfSense, Active Directory, endpoint
-              auditing, Sysmon, and Wazuh. The final validation traced a controlled Windows file
-              event from the endpoint into a centrally searchable SIEM record.
-            </p>
+            <h3><a href="detection-engineering-ir-homelab.html">Detection engineering &amp; incident response homelab</a></h3>
+            <p>Built a segmented VMware lab and validated custom Wazuh detections for suspicious PowerShell activity and scoped pfSense ICMP traffic.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>Wazuh</li>
               <li>Sysmon</li>
               <li>Active Directory</li>
               <li>pfSense</li>
             </ul>
-            <a class="project-link" href="detection-engineering-ir-homelab.html">Explore more &rarr;</a>
           </div>
         </article>
+      </section>
 
+      <section class="project-list" id="coursework" aria-labelledby="coursework-heading">
+        <h2 class="project-group-heading" id="coursework-heading">Academic projects</h2>
         <article class="project-preview">
           <div class="project-preview-label">
             <p>Malware analysis</p>
             <span class="project-date">April 2026</span>
           </div>
           <div class="project-preview-content">
-            <h2>SystemBC malware analysis</h2>
-            <p>
-              Analyzed a SystemBC sample across static tools, controlled execution, disassembly,
-              and live debugging. The investigation traced persistence-related code, scheduled-task
-              artifacts, and randomly named executables written beneath ProgramData.
-            </p>
+            <h3><a href="systembc-malware-analysis.html">SystemBC malware analysis</a></h3>
+            <p>Traced Windows Run-key persistence logic, scheduled-task artifacts, and randomized executable paths using static analysis and debugger validation.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>IDA</li>
               <li>x32dbg</li>
               <li>Process Monitor</li>
               <li>Malware analysis</li>
             </ul>
-            <a class="project-link" href="systembc-malware-analysis.html">Explore more →</a>
           </div>
         </article>
 
@@ -137,19 +131,14 @@
             <span class="project-date">Dec 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>Stack-based buffer overflow to RCE</h2>
-            <p>
-              Analyzed an unsafe string copy in a 32-bit Windows server, established control of
-              EIP, identified a reliable control-flow redirection instruction, and constructed a
-              Python payload that demonstrated remote code execution in an isolated lab.
-            </p>
+            <h3><a href="stack-buffer-overflow.html">Stack-based buffer overflow to RCE</a></h3>
+            <p>Demonstrated control-flow redirection in an isolated Windows lab; analyzed stack corruption, debugger evidence, and exploit mitigations.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>x32dbg</li>
               <li>Python</li>
               <li>x86 stack analysis</li>
               <li>Exploit mitigations</li>
             </ul>
-            <a class="project-link" href="stack-buffer-overflow.html">Explore more →</a>
           </div>
         </article>
 
@@ -159,19 +148,14 @@
             <span class="project-date">Sep 2025 - Dec 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>File metadata ledger CLI</h2>
-            <p>
-              Built a C command parser that records valid operations in an in-memory linked
-              ledger, chains each entry to the preceding hash, detects simulated tampering,
-              loads its hashing functions from a Windows DLL, and serves the interface over TCP.
-            </p>
+            <h3><a href="file-metadata-ledger.html">File metadata ledger CLI</a></h3>
+            <p>Built a C command parser, hash-chained ledger, runtime-loaded DLL, and TCP service; validated tamper detection.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>C</li>
               <li>Linked lists</li>
               <li>Hash chaining</li>
               <li>Winsock</li>
             </ul>
-            <a class="project-link" href="file-metadata-ledger.html">Explore more →</a>
           </div>
         </article>
 
@@ -181,20 +165,14 @@
             <span class="project-date">Sep 2025 - Dec 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>Windows domain services &amp; automation</h2>
-            <p>
-              Built and administered a small Windows/Linux enterprise environment across a
-              connected six-lab series. The work covered Active Directory, DNS, DHCP, Group
-              Policy, PowerShell and Bash automation, Linux storage, file services, web hosting,
-              and centralized logging.
-            </p>
+            <h3><a href="windows-domain-automation.html">Windows domain services &amp; automation</a></h3>
+            <p>Built and administered a Windows/Linux enterprise lab with Active Directory, DNS, DHCP, Group Policy, automation, and centralized logging.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>Active Directory</li>
               <li>PowerShell</li>
               <li>Windows Server</li>
               <li>Rocky Linux</li>
             </ul>
-            <a class="project-link" href="windows-domain-automation.html">Explore more →</a>
           </div>
         </article>
 
@@ -204,19 +182,14 @@
             <span class="project-date">Sep 2025 - Nov 2025</span>
           </div>
           <div class="project-preview-content">
-            <h2>Systems &amp; security scripting</h2>
-            <p>
-              Built four Linux-focused Python utilities for network diagnostics, system
-              inventory, symbolic-link management, and failed-login analysis. Each script turns
-              a recurring administration or security task into a repeatable command-line tool.
-            </p>
+            <h3><a href="systems-security-scripting.html">Systems &amp; security scripting</a></h3>
+            <p>Developed four Python CLI tools for network diagnostics, system inventory, filesystem management, and failed-login analysis.</p>
             <ul class="project-preview-meta" aria-label="Project technologies">
               <li>Python</li>
               <li>Linux</li>
               <li>Network diagnostics</li>
               <li>Log analysis</li>
             </ul>
-            <a class="project-link" href="systems-security-scripting.html">Explore more →</a>
           </div>
         </article>
 
@@ -226,19 +199,14 @@
             <span class="project-date">Oct 2024 - Dec 2024</span>
           </div>
           <div class="project-preview-content">
-            <h2>Brick Wall Cyber</h2>
-            <p>
-              Assessed a simulated managed security provider from its asset inventory and network
-              diagram. The work covered STRIDE threat modeling, CVSS interpretation, business-risk
-              analysis, vulnerability research, and remediation prioritization.
-            </p>
+            <h3><a href="vulnerability-assessment.html">Brick Wall Cyber</a></h3>
+            <p>Researched vulnerabilities, modeled threats, rated risk using CVSS, and prioritized remediation for a simulated managed security provider.</p>
             <ul class="project-preview-meta" aria-label="Project methods">
               <li>STRIDE</li>
               <li>CVSS</li>
               <li>NIST NVD</li>
               <li>Risk assessment</li>
             </ul>
-            <a class="project-link" href="vulnerability-assessment.html">Explore more →</a>
           </div>
         </article>
       </section>
