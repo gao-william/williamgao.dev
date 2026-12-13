@@ -20,6 +20,7 @@
         <a class="name" href="index.html">William Gao</a>
         <div class="nav-links">
           <a aria-current="page" href="index.html">Home</a>
+          <a href="experience.html">Experience</a>
           <a href="projects.html">Projects</a>
           <a href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume</a>
           <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
@@ -29,67 +30,31 @@
       </nav>
     </header>
 
-    <main class="wrap home" id="content">
-      <section class="intro">
-        <p class="label">Cybersecurity student @ RIT · Expected May 2028</p>
-        <h1>William Gao</h1>
-        <p class="intro-copy">
-          Hello! I’m a cybersecurity student focused on learning through hands-on technical work.
-          This site brings together my background, current skills, and detailed project write-ups.
-        </p>
-        <p class="availability">Seeking cybersecurity internship opportunities.</p>
-        <p class="intro-links">
-          <a href="projects.html">Explore my projects →</a>
-          <a href="mailto:williamgao101@gmail.com">Contact me →</a>
-        </p>
-      </section>
+    <main class="wrap home redesigned-home" id="content">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="intro"><p class="label">CYBERSECURITY / RIT / ROCHESTER, NY</p>
+      <h1 id="hero-heading">William Gao<span class="hero-dot">.</span></h1>
+      <p class="hero-headline">Building secure systems.<br />Investigating real problems.</p>
+      <p class="intro-copy">Cybersecurity student and intern with enterprise experience in application security, privacy-focused AI, endpoint security, and infrastructure administration.</p>
+      <p class="availability"><span class="status-dot" aria-hidden="true"></span> Seeking cybersecurity internship opportunities</p>
+      <div class="hero-actions"><a class="action primary-action" href="projects.html">Explore projects <span aria-hidden="true">→</span></a><a class="action" href="experience.html">View experience</a><a class="action text-action" href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
+    </div>
+    <div class="hero-panel" aria-label="Technical focus">
+      <div class="panel-top"><span class="panel-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>profile / security</span></div>
+      <div class="panel-content"><p class="label">$ whoami</p><p class="panel-role">Cybersecurity Intern</p><p>Optical Gaging Products · RIT</p><div class="panel-rule"></div><p class="label">$ cat focus.txt</p><ul><li>Application &amp; AI security</li><li>Detection engineering</li><li>Cloud &amp; infrastructure security</li></ul></div>
+    </div>
+  </section>
+  <section class="quick-stats" aria-label="Professional highlights"><div><strong>5</strong><span>Campus buildings supported</span></div><div><strong>2</strong><span>Internal AI applications</span></div><div><strong>May 2028</strong><span>Expected B.S. graduation</span></div></section>
+  <section class="home-section" aria-labelledby="experience-heading"><p class="label">01 / EXPERIENCE</p><h2 id="experience-heading">Professional experience</h2>
+    <article class="experience-card"><div><p class="label">Optical Gaging Products · Rochester, NY</p><h3>Cybersecurity Intern</h3><p class="muted">Sep 2026 – Jan 2027 (scheduled)</p><p>Supported a five-building enterprise campus while designing security controls for internal applications, administering identity and endpoint systems, troubleshooting infrastructure, and automating IT workflows.</p><ul class="project-preview-meta"><li>Active Directory</li><li>Microsoft 365</li><li>Sophos</li><li>VMware vSphere</li><li>Python</li></ul></div><a class="action" href="experience.html">Full experience →</a></article>
+  </section>
+  <section class="home-section" aria-labelledby="featured-heading"><div class="section-heading"><div><p class="label">02 / SELECTED WORK</p><h2 id="featured-heading">Featured projects</h2></div><a href="projects.html">All projects →</a></div><div class="feature-grid"><article class="feature-card"><p class="label">Application security · Professional</p><h3><a href="hr-knowledge-assistant.html">Privacy-focused HR knowledge assistant</a></h3><p>Designed access controls, session protections, data redaction, audit logging and a source-backed knowledge assistant.</p><ul class="project-preview-meta"><li>RBAC</li><li>Python</li><li>SQLite</li><li>Security testing</li></ul><a class="project-link" href="hr-knowledge-assistant.html">Read case study <span aria-hidden="true">→</span></a></article><article class="feature-card"><p class="label">Application security · Professional</p><h3><a href="vendor-questionnaire-automation.html">Secure vendor questionnaire automation</a></h3><p>Directed AI-assisted development of a local document automation system using hybrid retrieval, machine learning, and a self-hosted editor.</p><ul class="project-preview-meta"><li>Python</li><li>FastAPI</li><li>Docker</li><li>Local NLP</li></ul><a class="project-link" href="vendor-questionnaire-automation.html">Read case study <span aria-hidden="true">→</span></a></article><article class="feature-card"><p class="label">Detection engineering · Independent</p><h3><a href="detection-engineering-ir-homelab.html">Detection engineering &amp; incident response homelab</a></h3><p>Built a segmented VMware lab with centralized security telemetry and custom detection rules.</p><ul class="project-preview-meta"><li>Wazuh</li><li>Sysmon</li><li>pfSense</li><li>MITRE ATT&amp;CK</li></ul><a class="project-link" href="detection-engineering-ir-homelab.html">Read case study <span aria-hidden="true">→</span></a></article><article class="feature-card"><p class="label">Reverse engineering · Coursework</p><h3><a href="systembc-malware-analysis.html">SystemBC malware analysis</a></h3><p>Investigated persistence-related code and runtime artifacts through static analysis, disassembly and debugging.</p><ul class="project-preview-meta"><li>IDA</li><li>x32dbg</li><li>Procmon</li><li>Wireshark</li></ul><a class="project-link" href="systembc-malware-analysis.html">Read case study <span aria-hidden="true">→</span></a></article></div></section>
+  <section class="home-section" aria-labelledby="skills-heading"><p class="label">03 / TOOLKIT</p><h2 id="skills-heading">Technical skills</h2><div class="skill-grid">
+    <div class="skill-card"><h3>Application security</h3><p>RBAC · JWT · HMAC · scrypt · CSRF/XSS mitigation · security regression testing</p></div><div class="skill-card"><h3>Security operations</h3><p>Sophos · Wazuh SIEM · Sysmon · MITRE ATT&amp;CK · log analysis</p></div><div class="skill-card"><h3>Infrastructure</h3><p>Active Directory · Microsoft 365 · VMware vSphere · Docker · Windows Server · Linux</p></div><div class="skill-card"><h3>Networking</h3><p>pfSense · Fortinet VPN · Wireshark · Scapy · VLANs · DNS · TCP/IP</p></div><div class="skill-card"><h3>Development</h3><p>Python · PowerShell · C · Java · JavaScript · SQL · FastAPI · Git · pytest</p></div><div class="skill-card"><h3>Malware &amp; AI</h3><p>IDA · x32dbg · x86 · static/dynamic analysis · local NLP · semantic search</p></div>
+    </div></section>
+  <section class="home-section home-contact" aria-labelledby="contact-heading"><p class="label">04 / CONTACT</p><h2 id="contact-heading">Let's connect.</h2><p>B.S. in Cybersecurity at Rochester Institute of Technology · Expected May 2028</p><div class="hero-actions"><a class="action primary-action" href="mailto:williamgao101@gmail.com">Email me</a><a class="action" href="https://www.linkedin.com/in/gao-william">LinkedIn ↗</a></div></section>
+</main>
 
-      <section class="terminal-note" aria-label="Areas of interest">
-        <p><span>$</span> cat interests.txt</p>
-        <p class="terminal-output">network security</p>
-        <p class="terminal-output">security monitoring and analysis</p>
-        <p class="terminal-output">system administration and hardening</p>
-      </section>
-
-      <section class="home-about" id="about" aria-labelledby="about-heading">
-        <div class="home-about-copy">
-          <p class="label">About</p>
-          <h2 id="about-heading">A little about me</h2>
-          <p>
-            I’m pursuing a B.S. in Cybersecurity at Rochester Institute of Technology. I’m
-            especially interested in understanding how systems and networks behave under normal
-            and malicious conditions, then documenting the evidence clearly.
-          </p>
-          <p>
-            I’m building toward cybersecurity internships and early-career roles where I can
-            investigate technical problems and work directly with systems, network data, and
-            security tools.
-          </p>
-        </div>
-
-        <dl class="home-about-details">
-          <div>
-            <dt>Education</dt>
-            <dd>Rochester Institute of Technology<br />B.S. in Cybersecurity · Expected May 2028</dd>
-          </div>
-          <div>
-            <dt>Current focus</dt>
-            <dd>Malware analysis, network security, systems administration, and security automation</dd>
-          </div>
-          <div>
-            <dt>Tools and languages</dt>
-            <dd>C, Python, PowerShell, Bash, IDA, x32dbg, Wireshark, Scapy, and Git</dd>
-          </div>
-          <div>
-            <dt>Profiles</dt>
-            <dd class="home-profile-links">
-                  <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-    </main>
-
+  <footer class="site-footer wrap"><span>William Gao · Cybersecurity portfolio</span><a href="#content">Back to top ↑</a></footer>
   </body>
 </html>
