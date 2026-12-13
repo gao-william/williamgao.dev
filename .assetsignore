@@ -1,0 +1,13 @@
+# Allow only the site's public files from the repository root.
+/*
+!/*.html
+!/styles.css
+!/script.js
+!/assets/
+!/assets/**
+# Never serve hidden files, dependency trees or local configuration.
+**/.*
+**/node_modules/
+**/*.pem
+**/*.key
+**/*.env
