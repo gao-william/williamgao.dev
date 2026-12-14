@@ -15,7 +15,7 @@ A recruiter-first cybersecurity portfolio using static HTML, CSS and JavaScript.
 - Use the relevant project repositories and branches, including demo branches, as evidence.
 - Keep team attribution accurate. Avoid incidental team-size wording and unnecessary disclaimers, but do not claim unverified production deployment, model training or outcomes.
 - Only publish approved, sanitized materials. Preview branches in this public repository are also public. Never publish raw internal SharePoint or email screenshots, and verify authorization for employer branding. Application screenshots must use synthetic data; never copy private source code, credentials, company/customer records or real HR documents to this public repository. Obtain any necessary employer approval for branded screenshots.
-- Keep resume and site facts aligned; verify the resume PDF before replacing it. Use present-tense employment dates only while the role is ongoing, and retain completed positions in Experience rather than making them part of the homepage identity.
+- Keep resume and site facts aligned; verify the resume PDF before replacing it. Use the agreed fixed internship term (September 2026–January 2027), describe accomplished work in past tense, and retain professional positions in Experience rather than making a temporary employer part of the homepage identity.
 
 ## Maintenance and preview
 - Keep changes on the preview branch and review the Cloudflare preview before merging into main. Preserve recovery branches.
