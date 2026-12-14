@@ -29,7 +29,7 @@ themeToggle.addEventListener("click", () => {
 const projectPages = [
   { slug: "vendor-questionnaire-automation", title: "Vendor questionnaire automation", href: "vendor-questionnaire-automation.html" },
   { slug: "hr-knowledge-assistant", title: "HR knowledge assistant", href: "hr-knowledge-assistant.html" },
-  { slug: "it-project-intake", title: "IT project intake automation", href: "it-project-intake.html" },
+  { slug: "it-project-intake", title: "Enterprise project intake & workflow automation", href: "it-project-intake.html" },
   {
     slug: "detection-engineering-ir-homelab",
     title: "Detection engineering homelab",
