@@ -55,7 +55,168 @@
         </div>
       </dl>
 
-      <section class="build-sequence" id="sequence" aria-labelledby="sequence-title">
+      
+
+      <div class="project-layout">
+        <aside class="project-toc" aria-label="On this page">
+          <p>On this page</p>
+          <nav>
+            
+            <a href="#overview">Overview and goals</a>
+<a href="#powershell-detection">PowerShell rule 100101</a>
+<a href="#pfsense-detection">pfSense rule 100102</a>
+<a href="#validation">End-to-end validation</a>
+            <a href="#architecture">Architecture and scope</a>
+            <a href="#setup">Build sequence</a>
+<a href="#identity">Identity and DNS</a>
+            <a href="#endpoint">Endpoint controls</a>
+            <a href="#pipeline">Detection pipeline</a>
+            <a href="#siem">SIEM deployment</a>
+            
+            
+            
+            <a href="#scope">Scope and safety</a>
+            <a href="#decisions">Engineering decisions</a>
+            <a href="#lessons">Lessons and future work</a>
+            <a href="#skills">Skills demonstrated</a>
+          </nav>
+        </aside>
+
+        <article class="case-study">
+          <section id="overview">
+            <h2>Project overview and goals</h2>
+            <p>
+              The goal was to build a small but realistic detection engineering environment: create
+              controlled activity in an isolated network, preserve useful telemetry, and prove that
+              custom rules can turn that telemetry into investigator-ready Wazuh alerts. I focused
+              on two data sources with different value: Windows PowerShell process telemetry and
+              pfSense firewall decisions.
+            </p>
+            <p>
+              The finished baseline includes two custom detections. Rule
+              <span class="command-inline">100101</span> identifies suspicious PowerShell execution
+              flags on the Windows endpoint. Rule <span class="command-inline">100102</span> identifies
+              the intentionally scoped ICMP path from ATTACK01 to WIN11-01.
+            </p>
+          </section>
+<section id="powershell-detection">
+            <h2>PowerShell detection 100101</h2>
+            <p>
+              I wrote custom Wazuh rule <span class="command-inline">100101</span> to detect PowerShell
+              executions that use high-signal flags such as encoded commands, execution-policy
+              bypass, no-profile mode, or hidden windows. The rule builds on the Windows Sysmon
+              process-creation event and specifically matches <span class="command-inline">powershell.exe</span>
+              plus the suspicious command-line pattern.
+            </p>
+            <p>
+              I assigned the rule severity level 10 and mapped it to MITRE ATT&amp;CK
+              <span class="command-inline">T1059.001</span> (PowerShell). A controlled test using
+              <span class="command-inline">-NoProfile -ExecutionPolicy Bypass</span> produced the
+              expected alert for WIN11-01 and retained the full command line for triage.
+            </p>
+            <figure class="project-figure">
+              <img
+                src="assets/homelab-powershell-rule-100101.png"
+                alt="Wazuh alert details for custom rule 100101 showing a PowerShell command with ExecutionPolicy Bypass and MITRE technique T1059.001"
+              />
+              <figcaption>
+                Rule 100101 preserved the command line, endpoint identity, severity, and MITRE mapping in a searchable Wazuh alert.
+              </figcaption>
+            </figure>
+          </section>
+<section id="pfsense-detection">
+            <h2>pfSense ICMP detection 100102</h2>
+            <p>
+              I added ATTACKNET as a host-only segment behind pfSense OPT1 and used default deny as
+              the baseline. I then created one precise allow rule: IPv4 ICMP echo requests from
+              <span class="command-inline">10.10.30.10</span> (ATTACK01) to
+              <span class="command-inline">10.10.10.101</span> (WIN11-01). The Windows firewall was
+              also limited to ICMP from <span class="command-inline">10.10.30.0/24</span>.
+            </p>
+            <p>
+              FW01 forwards firewall events to SIEM01 through remote syslog. I created a custom
+              pfSense decoder for filterlog ICMP records and rule
+              <span class="command-inline">100102</span>, which matches the exact source and
+              destination above. This turns a permitted, controlled action into a visible network
+              detection rather than an unexamined firewall log.
+            </p>
+            
+          </section>
+<section id="validation">
+            <h2>Validation chain and selected evidence</h2>
+            <p>
+              I validated the network detection with a single ICMP request from ATTACK01 to
+              WIN11-01. The request succeeded only because it matched the narrow pfSense and Windows
+              firewall rules. pfSense recorded the pass decision, forwarded the event to SIEM01, and
+              Wazuh rule 100102 produced the expected alert with source
+              <span class="command-inline">10.10.30.10</span> and destination
+              <span class="command-inline">10.10.10.101</span>.
+            </p>
+            <p>
+              The captured evidence independently proves each stage: ATTACK01 connectivity, the
+              pfSense pass log, and the Wazuh custom alert. The current screenshots were taken at
+              separate times, so they document a validated path rather than one packet-level,
+              timestamp-correlated trace.
+            </p>
+            <figure class="project-figure narrow-figure">
+              <img
+                src="assets/homelab-attack01-icmp-validation.png"
+                alt="Kali terminal showing successful ICMP echo replies from WIN11-01"
+              />
+              <figcaption>
+                ATTACK01 reached WIN11-01 using the intentionally allowed ICMP validation path.
+              </figcaption>
+            </figure>
+            <figure class="project-figure narrow-figure">
+              <img
+                src="assets/homelab-pfsense-icmp-pass-log.png"
+                alt="pfSense firewall log showing the allowed ICMP connection from 10.10.30.10 to 10.10.10.101"
+              />
+              <figcaption>
+                FW01 recorded the pass decision with the expected ATTACKNET source and LABNET destination.
+              </figcaption>
+            </figure>
+            <figure class="project-figure">
+              <img
+                src="assets/homelab-pfsense-rule-100102.png"
+                alt="Wazuh Discover showing custom rule 100102 alerts for ICMP traffic from ATTACK01 to WIN11-01"
+              />
+              <figcaption>
+                Rule 100102 converted the allowed pfSense event into a searchable Wazuh alert with source, destination, severity, and rule context.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="architecture">
+            <h2>Architecture and scope</h2>
+            <figure class="project-figure">
+              <img
+                src="assets/homelab-network-topology.svg"
+                alt="Network topology showing the isolated LABNET and ATTACKNET validation segments"
+              />
+              <figcaption>
+                FW01 separates the monitored LABNET from the isolated ATTACKNET; only the narrowly
+                scoped ICMP validation path is permitted between them.
+              </figcaption>
+            </figure>
+            <p>
+              I created the lab in VMware Workstation and placed its systems behind a dedicated
+              pfSense firewall. The firewall connects VMware NAT on its WAN side to the isolated
+              <span class="command-inline">LABNET</span> on its LAN side. The monitored network uses
+              <span class="command-inline">10.10.10.0/24</span>, with pfSense at
+              <span class="command-inline">10.10.10.1</span>, DC01 at
+              <span class="command-inline">10.10.10.10</span>, SIEM01 at
+              <span class="command-inline">10.10.10.30</span>, and WIN11-01 at
+              <span class="command-inline">10.10.10.101</span>.
+            </p>
+            <p>
+              pfSense OPT1 routes the isolated <span class="command-inline">10.10.30.0/24</span>
+              ATTACKNET. Static addressing on the core systems made DNS, directory services, and
+              log collection predictable during testing.
+            </p>
+          </section>
+
+          <section id="setup"><h2>Lab setup and telemetry</h2><details class="technical-detail"><summary>Build sequence</summary><section class="build-sequence" id="sequence" aria-labelledby="sequence-title">
         <h2 id="sequence-title">Build sequence</h2>
         <ol>
           <li>
@@ -91,77 +252,8 @@
             <p><a href="#validation">Validated pfSense detection 100102</a> — Confirmed the allow event became a custom Wazuh alert with the expected source and destination.</p>
           </li>
         </ol>
-      </section>
-
-      <div class="project-layout">
-        <aside class="project-toc" aria-label="On this page">
-          <p>On this page</p>
-          <nav>
-            <a href="#sequence">Build sequence</a>
-            <a href="#overview">Overview and goals</a>
-            <a href="#architecture">Architecture and scope</a>
-            <a href="#identity">Identity and DNS</a>
-            <a href="#endpoint">Endpoint controls</a>
-            <a href="#pipeline">Detection pipeline</a>
-            <a href="#siem">SIEM deployment</a>
-            <a href="#powershell-detection">PowerShell rule 100101</a>
-            <a href="#pfsense-detection">pfSense rule 100102</a>
-            <a href="#validation">End-to-end validation</a>
-            <a href="#scope">Scope and safety</a>
-            <a href="#decisions">Engineering decisions</a>
-            <a href="#lessons">Lessons and future work</a>
-            <a href="#skills">Skills demonstrated</a>
-          </nav>
-        </aside>
-
-        <article class="case-study">
-          <section id="overview">
-            <h2>Project overview and goals</h2>
-            <p>
-              The goal was to build a small but realistic detection engineering environment: create
-              controlled activity in an isolated network, preserve useful telemetry, and prove that
-              custom rules can turn that telemetry into investigator-ready Wazuh alerts. I focused
-              on two data sources with different value: Windows PowerShell process telemetry and
-              pfSense firewall decisions.
-            </p>
-            <p>
-              The finished baseline includes two custom detections. Rule
-              <span class="command-inline">100101</span> identifies suspicious PowerShell execution
-              flags on the Windows endpoint. Rule <span class="command-inline">100102</span> identifies
-              the intentionally scoped ICMP path from ATTACK01 to WIN11-01.
-            </p>
-          </section>
-
-          <section id="architecture">
-            <h2>Architecture and scope</h2>
-            <figure class="project-figure">
-              <img
-                src="assets/homelab-network-topology.svg"
-                alt="Network topology showing the isolated LABNET and ATTACKNET validation segments"
-              />
-              <figcaption>
-                FW01 separates the monitored LABNET from the isolated ATTACKNET; only the narrowly
-                scoped ICMP validation path is permitted between them.
-              </figcaption>
-            </figure>
-            <p>
-              I created the lab in VMware Workstation and placed its systems behind a dedicated
-              pfSense firewall. The firewall connects VMware NAT on its WAN side to the isolated
-              <span class="command-inline">LABNET</span> on its LAN side. The monitored network uses
-              <span class="command-inline">10.10.10.0/24</span>, with pfSense at
-              <span class="command-inline">10.10.10.1</span>, DC01 at
-              <span class="command-inline">10.10.10.10</span>, SIEM01 at
-              <span class="command-inline">10.10.10.30</span>, and WIN11-01 at
-              <span class="command-inline">10.10.10.101</span>.
-            </p>
-            <p>
-              pfSense OPT1 routes the isolated <span class="command-inline">10.10.30.0/24</span>
-              ATTACKNET. Static addressing on the core systems made DNS, directory services, and
-              log collection predictable during testing.
-            </p>
-          </section>
-
-          <section id="identity">
+      </section></details></section>
+<section id="identity">
             <h2>Identity and DNS</h2>
             <p>
               DC01 runs Windows Server 2025 as the first domain controller for
@@ -254,103 +346,11 @@
             </figure>
           </section>
 
-          <section id="powershell-detection">
-            <h2>PowerShell detection 100101</h2>
-            <p>
-              I wrote custom Wazuh rule <span class="command-inline">100101</span> to detect PowerShell
-              executions that use high-signal flags such as encoded commands, execution-policy
-              bypass, no-profile mode, or hidden windows. The rule builds on the Windows Sysmon
-              process-creation event and specifically matches <span class="command-inline">powershell.exe</span>
-              plus the suspicious command-line pattern.
-            </p>
-            <p>
-              I assigned the rule severity level 10 and mapped it to MITRE ATT&amp;CK
-              <span class="command-inline">T1059.001</span> (PowerShell). A controlled test using
-              <span class="command-inline">-NoProfile -ExecutionPolicy Bypass</span> produced the
-              expected alert for WIN11-01 and retained the full command line for triage.
-            </p>
-            <figure class="project-figure">
-              <img
-                src="assets/homelab-powershell-rule-100101.png"
-                alt="Wazuh alert details for custom rule 100101 showing a PowerShell command with ExecutionPolicy Bypass and MITRE technique T1059.001"
-              />
-              <figcaption>
-                Rule 100101 preserved the command line, endpoint identity, severity, and MITRE mapping in a searchable Wazuh alert.
-              </figcaption>
-            </figure>
-          </section>
+          
 
-          <section id="pfsense-detection">
-            <h2>pfSense ICMP detection 100102</h2>
-            <p>
-              I added ATTACKNET as a host-only segment behind pfSense OPT1 and used default deny as
-              the baseline. I then created one precise allow rule: IPv4 ICMP echo requests from
-              <span class="command-inline">10.10.30.10</span> (ATTACK01) to
-              <span class="command-inline">10.10.10.101</span> (WIN11-01). The Windows firewall was
-              also limited to ICMP from <span class="command-inline">10.10.30.0/24</span>.
-            </p>
-            <p>
-              FW01 forwards firewall events to SIEM01 through remote syslog. I created a custom
-              pfSense decoder for filterlog ICMP records and rule
-              <span class="command-inline">100102</span>, which matches the exact source and
-              destination above. This turns a permitted, controlled action into a visible network
-              detection rather than an unexamined firewall log.
-            </p>
-            <figure class="project-figure narrow-figure">
-              <img
-                src="assets/homelab-pfsense-icmp-rule.png"
-                alt="pfSense OPT1 firewall rule allowing only ICMP echo requests from ATTACKNET to WIN11-01"
-              />
-              <figcaption>
-                The only explicit ATTACKNET-to-LABNET allow rule is scoped to ICMP echo requests for WIN11-01.
-              </figcaption>
-            </figure>
-          </section>
+          
 
-          <section id="validation">
-            <h2>Validation chain and selected evidence</h2>
-            <p>
-              I validated the network detection with a single ICMP request from ATTACK01 to
-              WIN11-01. The request succeeded only because it matched the narrow pfSense and Windows
-              firewall rules. pfSense recorded the pass decision, forwarded the event to SIEM01, and
-              Wazuh rule 100102 produced the expected alert with source
-              <span class="command-inline">10.10.30.10</span> and destination
-              <span class="command-inline">10.10.10.101</span>.
-            </p>
-            <p>
-              The captured evidence independently proves each stage: ATTACK01 connectivity, the
-              pfSense pass log, and the Wazuh custom alert. The current screenshots were taken at
-              separate times, so they document a validated path rather than one packet-level,
-              timestamp-correlated trace.
-            </p>
-            <figure class="project-figure narrow-figure">
-              <img
-                src="assets/homelab-attack01-icmp-validation.png"
-                alt="Kali terminal showing successful ICMP echo replies from WIN11-01"
-              />
-              <figcaption>
-                ATTACK01 reached WIN11-01 using the intentionally allowed ICMP validation path.
-              </figcaption>
-            </figure>
-            <figure class="project-figure narrow-figure">
-              <img
-                src="assets/homelab-pfsense-icmp-pass-log.png"
-                alt="pfSense firewall log showing the allowed ICMP connection from 10.10.30.10 to 10.10.10.101"
-              />
-              <figcaption>
-                FW01 recorded the pass decision with the expected ATTACKNET source and LABNET destination.
-              </figcaption>
-            </figure>
-            <figure class="project-figure">
-              <img
-                src="assets/homelab-pfsense-rule-100102.png"
-                alt="Wazuh Discover showing custom rule 100102 alerts for ICMP traffic from ATTACK01 to WIN11-01"
-              />
-              <figcaption>
-                Rule 100102 converted the allowed pfSense event into a searchable Wazuh alert with source, destination, severity, and rule context.
-              </figcaption>
-            </figure>
-          </section>
+          
 
           <section id="decisions">
             <h2>Engineering decisions</h2>
