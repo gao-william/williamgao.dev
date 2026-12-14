@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An internal question-answering application that retrieves source-backed passages from employee policy and benefits documents." />
+    <title>Privacy-focused HR knowledge assistant | William Gao</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-project="hr-knowledge-assistant">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="name" href="index.html">William Gao</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="experience.html">Experience</a>
+          <a aria-current="page" href="projects.html">Projects</a>
+          <a href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
+          <a href="mailto:williamgao101@gmail.com">Email</a>
+          <button id="theme-toggle" type="button" aria-label="Switch to light mode">Light</button>
+        </div>
+      </nav>
+    </header>
+    <main class="page wrap project-detail" id="content">
+      <header class="page-header project-header">
+        <p class="page-kicker">Professional project · Optical Gaging Products · Fall 2026</p>
+        <h1>HR knowledge assistant</h1>
+        <p class="page-intro">Designed and secured a local employee knowledge application with cited answers, role-based HR administration, and audited account management.</p>
+      </header>
+      <dl class="project-facts" aria-label="Project facts">
+        <div><dt>Stack</dt><dd>Python / FastAPI / SQLite</dd></div>
+        <div><dt>Knowledge base</dt><dd>76 PDFs / 5,649 passages</dd></div>
+        <div><dt>Security</dt><dd>RBAC / revocable sessions</dd></div>
+        <div><dt>Validation</dt><dd>155 pytest / 43 browser checks</dd></div>
+      </dl>
+      <div class="project-layout">
+        <aside class="project-toc" aria-label="On this page"><p>On this page</p><nav>
+          <a href="#overview">Application overview</a>
+          <a href="#security">Application security</a>
+          <a href="#remediation">Security review and regression testing</a>
+          <a href="#retrieval">Local retrieval and human review</a>
+          <a href="#operations">Administration and auditability</a>
+          <a href="#validation">Evaluation and delivery</a>
+          <a href="#skills">Skills demonstrated</a></nav></aside>
+        <article class="case-study">
+          <section id="overview"><h2>Application overview</h2><p>Employees can ask policy and benefits questions and retrieve an exact source passage with document, year, section, and page. HR staff manage documents, correct answers, and review activity. I led AI-assisted development of the application architecture, frontend, accounts, security, and integration.</p><p><strong>Demonstration environment:</strong> Screenshots show the real application using fictional documents, people, benefits, and activity. They do not represent actual OGP policies or usage figures.</p><figure class="project-figure">
+              <a href="assets/hr-demo-02-cited-answer.png" target="_blank" rel="noopener"><img src="assets/hr-demo-02-cited-answer.png" alt="Employee question and highlighted source-backed answer with page citation" loading="lazy" /></a>
+              <figcaption>Extractive answers retain a citation and source link; this example has an HR-confirmed passage. <a href="assets/hr-demo-02-cited-answer.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure></section>
+
+          <section id="security"><h2>Application security</h2><p>I designed the account lifecycle and server-enforced HR/admin roles: salted scrypt password hashing, HMAC-signed sessions, server-side revocation, account-version invalidation, secure cookie settings, and race-safe login throttling. Authorization is checked by the API, not simply by hiding controls in the browser.</p><figure class="project-figure">
+              <a href="assets/hr-demo-11-team-accounts-roles.png" target="_blank" rel="noopener"><img src="assets/hr-demo-11-team-accounts-roles.png" alt="Admin-only Team page with HR and admin roles, account status, and reset controls" loading="lazy" /></a>
+              <figcaption>Individual HR accounts support role changes, disabling, and password reset; changes invalidate affected sessions. <a href="assets/hr-demo-11-team-accounts-roles.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure><figure class="project-figure">
+              <a href="assets/hr-authorization-flow.svg" target="_blank" rel="noopener"><img src="assets/hr-authorization-flow.svg" alt="Diagram of server-side authorization, HR operations and local storage" loading="lazy" /></a>
+              <figcaption>Conceptual architecture of the application access-control boundary. <a href="assets/hr-authorization-flow.svg" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure></section>
+
+          <section id="remediation"><h2>Security review and regression testing</h2><p>I led remediation of security and data-integrity defects identified during review and use. The assessment traces 16 documented fixes to regression tests; selected examples are below.</p><div class="table-scroll" tabindex="0" aria-label="Technical results"><table class="plain-table"><thead><tr><th scope="col">Finding</th><th scope="col">Verified correction</th></tr></thead><tbody><tr><td>Parallel sign-in attempts bypassed throttling</td><td>Reserve in-progress attempts under a lock; cap lockout duration</td></tr>
+<tr><td>Sign-out or account change left sessions valid</td><td>Server-side session revocation and account-version checks</td></tr>
+<tr><td>Concurrent first-admin creation and partial account changes</td><td>Atomic checks before account writes</td></tr>
+<tr><td>Untrusted forwarded client address</td><td>Proxy-aware address handling with explicit configuration</td></tr>
+<tr><td>Credential disclosure in failed-login logs; CSV formula injection</td><td>Mask unknown usernames; neutralize spreadsheet formula cells</td></tr></tbody></table></div><p>Additional controls include sensitive-number redaction before indexing, safe archive extraction, output encoding, audit records, and pre-push checks for confidential source text. Model checksums were manually verified before integrating teammate-provided releases.</p></section>
+
+          <section id="retrieval"><h2>Local retrieval and human review</h2><p>Document passages retain headings, table context, version information and page references. BM25 and local embeddings retrieve candidates; reciprocal-rank fusion and neural re-ranking select source sentences or table rows. HR feedback can prioritize a corrected passage for similar questions.</p><figure class="project-figure">
+              <a href="assets/hr-retrieval-pipeline.svg" target="_blank" rel="noopener"><img src="assets/hr-retrieval-pipeline.svg" alt="Question processing, hybrid retrieval, neural reranking, and cited answer architecture" loading="lazy" /></a>
+              <figcaption>Retrieval pipeline based on the implemented application. <a href="assets/hr-retrieval-pipeline.svg" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure><figure class="project-figure">
+              <a href="assets/hr-demo-12-hr-answer-correction.png" target="_blank" rel="noopener"><img src="assets/hr-demo-12-hr-answer-correction.png" alt="Uncertain answer with an alternative passage and authorized HR correction control" loading="lazy" /></a>
+              <figcaption>HR can select a better source passage instead of forcing an uncertain answer. <a href="assets/hr-demo-12-hr-answer-correction.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure></section>
+
+          <section id="operations"><h2>Administration and auditability</h2><p>I designed the HR dashboard, unanswered-question triage, document management, named audit events, account management, and filtered CSV export. The application runs locally on CPU with no external AI API.</p><figure class="project-figure">
+              <a href="assets/hr-demo-05-hr-dashboard.png" target="_blank" rel="noopener"><img src="assets/hr-demo-05-hr-dashboard.png" alt="HR dashboard with synthetic question volume, service state and answer-quality data" loading="lazy" /></a>
+              <figcaption>Dashboard for triage, activity, document health, and service monitoring; displayed figures are synthetic. <a href="assets/hr-demo-05-hr-dashboard.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure><figure class="project-figure">
+              <a href="assets/hr-demo-07-audit-activity-log.png" target="_blank" rel="noopener"><img src="assets/hr-demo-07-audit-activity-log.png" alt="Filtered audit activity with fictional users and events" loading="lazy" /></a>
+              <figcaption>Named HR actions and server events support operational review. <a href="assets/hr-demo-07-audit-activity-log.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure><figure class="project-figure">
+              <a href="assets/hr-demo-10-document-management.png" target="_blank" rel="noopener"><img src="assets/hr-demo-10-document-management.png" alt="Document upload, document quality checks and indexed passage library" loading="lazy" /></a>
+              <figcaption>Document ingestion includes duplicate checks, redaction, OCR handling, and recoverable deletion. <a href="assets/hr-demo-10-document-management.png" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure></section>
+
+          <section id="validation"><h2>Evaluation and delivery</h2><p>I integrated and benchmarked teammate-contributed model upgrades against a held-out set, using the application’s evaluation harness and regression suites. These are development results, separate from the synthetic demo.</p><div class="table-scroll" tabindex="0" aria-label="Technical results"><table class="plain-table"><thead><tr><th scope="col">Measure</th><th scope="col">Documented result</th></tr></thead><tbody><tr><td>Knowledge base</td><td>76 PDFs / 5,649 passages</td></tr>
+<tr><td>Evaluation set</td><td>543 questions; 163 held out</td></tr>
+<tr><td>Correct passage first / top three</td><td>68.4% / 85.4%</td></tr>
+<tr><td>Average CPU response time</td><td>4.8 s → 1.36 s (team model integration)</td></tr>
+<tr><td>Test run, Dec 14, 2026</td><td>155 pytest passed, 5 skipped; 43/43 browser checks (demo branch)</td></tr></tbody></table></div><p>The current application has been developed and tested on an internal development machine; server rollout and formal HR acceptance are not yet confirmed.</p></section>
+          <section id="skills"><h2>Skills demonstrated</h2><ul class="skill-tags" aria-label="Project skills"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>SQLite</li><li>BM25</li><li>Embeddings</li><li>Reciprocal rank fusion</li><li>Neural re-ranking</li><li>RBAC</li><li>scrypt</li><li>HMAC</li><li>Session revocation</li><li>Concurrency</li><li>Audit logging</li><li>XSS / CSV injection mitigation</li><li>Security regression testing</li><li>Git</li></ul></section>
+        </article>
+      </div>
+      <nav class="project-pagination" data-project-pagination aria-label="Other projects"></nav>
+    </main>
+  </body>
+</html>

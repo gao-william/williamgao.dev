@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Academic network services and protocol analysis: BIND DNS, DHCP, Cisco voice services, Scapy, and Wireshark." />
+    <title>Enterprise Network Services &amp; Protocol Analysis | William Gao</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-project="enterprise-network-services">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="name" href="index.html">William Gao</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="experience.html">Experience</a>
+          <a aria-current="page" href="projects.html">Projects</a>
+          <a href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
+          <a href="mailto:williamgao101@gmail.com">Email</a>
+          <button id="theme-toggle" type="button" aria-label="Switch to light mode">Light</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page wrap project-detail" id="content">
+      <header class="page-header project-header">
+        <p class="page-kicker">Network infrastructure · January–May 2026</p>
+        <h1>Enterprise network services &amp; protocol analysis</h1>
+        <p class="page-intro">Configured enterprise network services and investigated packet-level behavior across DNS, DHCP, VoIP, TCP, and secure remote administration in coursework labs.</p>
+      </header>
+      <dl class="project-facts" aria-label="Project facts">
+        <div><dt>Services</dt><dd>DNS, DHCP, VoIP</dd></div>
+        <div><dt>Infrastructure</dt><dd>Cisco IOS, Linux, Windows</dd></div>
+        <div><dt>Analysis</dt><dd>Wireshark and Scapy</dd></div>
+        <div><dt>Scope</dt><dd>Controlled academic labs</dd></div>
+      </dl>
+      <div class="project-layout">
+        <aside class="project-toc" aria-label="On this page">
+          <p>On this page</p>
+          <nav>
+            <a href="#services">DNS and DHCP</a>
+            <a href="#voice">Voice and routing</a>
+            <a href="#packets">Packet analysis</a>
+            <a href="#administration">Secure administration</a>
+            <a href="#skills">Skills demonstrated</a>
+          </nav>
+        </aside>
+        <article class="case-study">
+          <section id="services">
+            <h2>DNS and DHCP</h2>
+            <p>Deployed authoritative BIND DNS and configured Linux and Windows DHCP services, including relay and failover. The exercises connected service configuration with network behavior: clients depend on accurate addressing and name resolution before application connectivity can be established.</p>
+          </section>
+          <section id="voice">
+            <h2>Voice and routing</h2>
+            <p>Configured Cisco CallManager Express (CME), inter-VLAN routing, DHCP Option 150, and TFTP to support voice endpoints. Analyzed SCCP, SIP/SDP, and RTP traffic to distinguish call signaling and media transport.</p>
+          </section>
+          <section id="packets">
+            <h2>Packet analysis</h2>
+            <p>Used Scapy to construct IPv4, ICMP, and TCP packets in the lab and Wireshark to examine packet behavior. Investigated retransmissions, selective acknowledgments (SACK), fragmentation, and controlled SYN flood scenarios. These exercises reinforced the connection between network configuration, packet evidence, and security monitoring.</p>
+          </section>
+          <section id="administration">
+            <h2>Secure administration</h2>
+            <p>Administered Rocky Linux systems using SSH and transferred files through SCP and SFTP. This work complements my <a href="windows-domain-automation.html">Windows domain services</a> and <a href="detection-engineering-ir-homelab.html">detection engineering</a> projects by demonstrating the network services and protocol knowledge underlying enterprise infrastructure.</p>
+          </section>
+          <section id="skills">
+            <h2>Skills demonstrated</h2>
+            <ul class="skill-tags" aria-label="Project skills">
+              <li>Cisco IOS</li><li>BIND DNS</li><li>DHCP relay and failover</li><li>Inter-VLAN routing</li><li>VoIP</li><li>SCCP / SIP / SDP / RTP</li><li>Scapy</li><li>Wireshark</li><li>TCP/IP</li><li>Rocky Linux</li><li>SSH / SCP / SFTP</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+      <nav class="project-pagination" data-project-pagination aria-label="Other projects"></nav>
+    </main>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 const root = document.documentElement;
 const themeToggle = document.querySelector("#theme-toggle");
-const savedTheme = localStorage.getItem("william-portfolio-theme");
+let savedTheme;
+try { savedTheme = localStorage.getItem("william-portfolio-theme"); } catch {}
 
 // Dark is always the first-visit default. Only an explicit choice overrides it.
 if (savedTheme === "light" || savedTheme === "dark") {
@@ -19,13 +20,16 @@ function updateThemeControl() {
 themeToggle.addEventListener("click", () => {
   const newTheme = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = newTheme;
-  localStorage.setItem("william-portfolio-theme", newTheme);
+  try { localStorage.setItem("william-portfolio-theme", newTheme); } catch {}
   updateThemeControl();
 });
 
 // Keep project pages in display order. Adding an entry enables the appropriate
 // previous/next link on neighboring project pages without showing dead buttons.
 const projectPages = [
+  { slug: "vendor-questionnaire-automation", title: "Vendor questionnaire automation", href: "vendor-questionnaire-automation.html" },
+  { slug: "hr-knowledge-assistant", title: "HR knowledge assistant", href: "hr-knowledge-assistant.html" },
+  { slug: "it-project-intake", title: "Enterprise project intake & workflow automation", href: "it-project-intake.html" },
   {
     slug: "detection-engineering-ir-homelab",
     title: "Detection engineering homelab",
@@ -35,6 +39,11 @@ const projectPages = [
     slug: "systembc-malware-analysis",
     title: "SystemBC malware analysis",
     href: "systembc-malware-analysis.html",
+  },
+  {
+    slug: "enterprise-network-services",
+    title: "Enterprise network services",
+    href: "enterprise-network-services.html",
   },
   {
     slug: "stack-buffer-overflow",

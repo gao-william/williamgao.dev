@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An automated intake workflow for submitting proposed IT projects and organizing them for management review." />
+    <title>Enterprise Project Intake &amp; Workflow Automation | William Gao</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-project="it-project-intake">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="name" href="index.html">William Gao</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="experience.html">Experience</a>
+          <a aria-current="page" href="projects.html">Projects</a>
+          <a href="assets/William-Gao-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a href="https://www.linkedin.com/in/gao-william">LinkedIn</a>
+          <a href="mailto:williamgao101@gmail.com">Email</a>
+          <button id="theme-toggle" type="button" aria-label="Switch to light mode">Light</button>
+        </div>
+      </nav>
+    </header>
+    <main class="page wrap project-detail" id="content">
+      <header class="page-header project-header">
+        <p class="page-kicker">Professional project · Optical Gaging Products · Fall 2026</p>
+        <h1>Enterprise project intake &amp; workflow automation</h1>
+        <p class="page-intro">Designed and deployed a management-approved Microsoft 365 project request system used to track proposals, supporting documents, and leadership decisions.</p>
+      </header>
+      <dl class="project-facts" aria-label="Project facts">
+        <div><dt>Platform</dt><dd>Microsoft 365</dd></div>
+        <div><dt>Automation</dt><dd>3 tested cloud flows</dd></div>
+        <div><dt>Management</dt><dd>7 statuses / 4 views</dd></div>
+        <div><dt>Delivery</dt><dd>Approved / in use</dd></div>
+      </dl>
+      <div class="project-layout">
+        <aside class="project-toc" aria-label="On this page"><p>On this page</p><nav>
+          <a href="#overview">Project overview</a>
+          <a href="#workflow">Three event-driven workflows</a>
+          <a href="#documents">Document handling and REST integration</a>
+          <a href="#validation">Troubleshooting and validation</a>
+          <a href="#handoff">Operational delivery</a>
+          <a href="#skills">Skills demonstrated</a></nav></aside>
+        <article class="case-study">
+          <section id="overview"><h2>Project overview</h2><p>OGP needed a standardized process for submitting and reviewing project proposals across business functions. I designed the intake form, SharePoint data model, attachment workflow, notifications, migration, and administration handoff. Management approved the system and it is in operational use.</p><figure class="project-figure">
+              <a href="assets/intake-architecture.svg" target="_blank" rel="noopener"><img src="assets/intake-architecture.svg" alt="Forms submission flows through Power Automate to SharePoint records and files, with Outlook notifications" loading="lazy" /></a>
+              <figcaption>Sanitized architecture diagram based on the implemented Microsoft 365 workflow; no internal URLs or request data are shown. <a href="assets/intake-architecture.svg" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure></section>
+
+          <section id="workflow"><h2>Three event-driven workflows</h2><p>The first flow retrieves a Forms response, normalizes optional data, creates a SharePoint record with a generated ID, conditionally organizes files, and sends management and requester emails. The other two use SharePoint change metadata so unrelated edits do not trigger repeated notifications.</p><div class="table-scroll" tabindex="0" aria-label="Technical results"><table class="plain-table"><thead><tr><th scope="col">Flow</th><th scope="col">Implemented behavior</th></tr></thead><tbody><tr><td>1 — Intake</td><td>Create record; parse attachments; organize files; send confirmation and management notification</td></tr>
+<tr><td>2 — Status notification</td><td>Send requester email only when the Status column changes</td></tr>
+<tr><td>3 — Decision-note validation</td><td>Warn management when a request changes to Rejected or Deferred with blank notes</td></tr></tbody></table></div><figure class="project-figure"><a href="assets/intake-decision-condition.webp" target="_blank" rel="noopener"><img src="assets/intake-decision-condition.webp" alt="Power Automate condition with blank notes, rejected or deferred status, and changed status checks" loading="lazy" /></a><figcaption>Cropped implementation screenshot showing the condition used to avoid repeat warnings and flag missing decision notes. <a href="assets/intake-decision-condition.webp" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure><p>Leadership retains the decision itself: the workflow supports management review rather than automatically approving or blocking decisions.</p></section>
+
+          <section id="documents"><h2>Document handling and REST integration</h2><p>For requests with attachments, the flow creates a SharePoint folder using the generated request ID, retrieves each OneDrive upload, creates its destination copy, and removes the source only after the copy action succeeds. A targeted SharePoint REST MERGE request writes the folder hyperlink without overwriting unrelated list fields.</p><figure class="project-figure">
+              <a href="assets/intake-document-flow.svg" target="_blank" rel="noopener"><img src="assets/intake-document-flow.svg" alt="Conditional attachment workflow with create-folder, copy, source cleanup and targeted hyperlink update" loading="lazy" /></a>
+              <figcaption>Document lifecycle and partial-update logic; no-attachment submissions skip file operations. <a href="assets/intake-document-flow.svg" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+            </figure><figure class="project-figure"><a href="assets/intake-attachment-branch.webp" target="_blank" rel="noopener"><img src="assets/intake-attachment-branch.webp" alt="Power Automate attachment condition with folder creation loop and SharePoint HTTP request" loading="lazy" /></a><figcaption>Cropped implementation screenshot of the attachment branch and targeted SharePoint HTTP update. Connection details are excluded. <a href="assets/intake-attachment-branch.webp" target="_blank" rel="noopener">Full size ↗</a></figcaption></figure><p>Null dates and missing uploads are handled explicitly. Status and priority are typed choice fields, while four management views organize seven lifecycle statuses.</p></section>
+
+          <section id="validation"><h2>Troubleshooting and validation</h2><p>I migrated the workflows from a personal SharePoint-backed list to the organizational site, repaired missing columns and connector mappings, and diagnosed incorrect priority values by inspecting run history. I corrected duplicate alerts by requiring a genuine status change and used null-safe blank-note checks.</p><div class="table-scroll" tabindex="0" aria-label="Technical results"><table class="plain-table"><thead><tr><th scope="col">Functional scenario</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Submission with zero, one, or multiple files</td><td>Passed</td></tr>
+<tr><td>Blank or supplied completion date</td><td>Passed</td></tr>
+<tr><td>Request folder and hyperlink creation</td><td>Passed</td></tr>
+<tr><td>Destination copy and successful-source cleanup</td><td>Passed</td></tr>
+<tr><td>Status changes and unrelated edits</td><td>Correct notification filtering</td></tr>
+<tr><td>Rejected/deferred with missing or populated notes</td><td>Correct warning behavior</td></tr></tbody></table></div><p>The assessment is based on functional and regression scenarios, including received automated emails. It is not a load-test or automated unit-test suite.</p></section>
+
+          <section id="handoff"><h2>Operational delivery</h2><p>I completed the organizational migration, documented administration procedures, demonstrated the solution to management, and transferred ownership. Access restrictions were configured and the system is actively used. The design separates project records and supporting documents, and automates requester confirmations and management warnings.</p><p>Diagrams and carefully cropped implementation screenshots summarize the real workflow; uncropped internal records, connection details, and emails remain private.</p></section>
+          <section id="skills"><h2>Skills demonstrated</h2><ul class="skill-tags" aria-label="Project skills"><li>Power Automate</li><li>Microsoft Forms</li><li>SharePoint Online</li><li>OneDrive for Business</li><li>Outlook</li><li>REST APIs</li><li>HTTP MERGE</li><li>JSON</li><li>Event-driven automation</li><li>Data migration</li><li>Defensive workflow logic</li><li>Functional regression testing</li><li>Access control</li><li>Technical documentation</li></ul></section>
+        </article>
+      </div>
+      <nav class="project-pagination" data-project-pagination aria-label="Other projects"></nav>
+    </main>
+  </body>
+</html>
