@@ -33,7 +33,7 @@
       <header class="page-header project-header">
         <p class="page-kicker">Infrastructure lab series · September-December 2025</p>
         <h1>Windows domain services &amp; automation</h1>
-        <p class="page-intro">Built a Windows and Linux enterprise lab to practice centralized identity, network services, policy enforcement, automation, and logging. I verified the services through hands-on configuration and troubleshooting.</p>
+        <p class="page-intro">Built a Windows and Linux enterprise lab with centralized identity, network services, policy enforcement, automation, and logging. I validated service operation and resolved configuration dependencies across the environment.</p>
       </header>
 
       <dl class="project-facts" aria-label="Project facts">
@@ -66,7 +66,7 @@
             <a href="#storage">Storage and file services</a>
             <a href="#web-logging">Web services and logging</a>
             <a href="#validation">Validation and troubleshooting</a>
-            <a href="#security">Security judgment</a>
+            <a href="#security">Security considerations</a>
             <a href="#skills">Skills demonstrated</a>
           </nav>
         </aside>
@@ -86,7 +86,7 @@
           </section>
 
           <section id="environment">
-            <h2>Environment built</h2>
+            <h2>Environment built</h2><details class="technical-detail"><summary>Infrastructure configuration</summary><div class="technical-detail-body">
             <p>
               VMware Workstation provided the isolated systems. A pfSense VM separated the
               private LAN from the VMware NAT network, while linked clones made it possible to
@@ -134,7 +134,7 @@
               I assigned hostnames and static addressing where required, configured the pfSense
               LAN gateway, and validated local and external connectivity before installing roles.
             </p>
-          </section>
+          </div></details></section>
 
           <section id="domain">
             <h2>Domain services and policy</h2>
@@ -173,7 +173,7 @@
           </section>
 
           <section id="storage">
-            <h2>Storage and file services</h2>
+            <h2>Storage and file services</h2><details class="technical-detail"><summary>Storage and file-service configuration</summary><div class="technical-detail-body">
             <p>
               The storage portion went beyond creating a filesystem. I built XFS volumes,
               referenced them by UUID in <span class="command-inline">/etc/fstab</span>, and
@@ -188,10 +188,10 @@
               <li>Used <span class="command-inline">rsync</span> with dry runs, exclusions, deletion control, and logging to make file-copy behavior reviewable before execution.</li>
               <li>Configured Samba and NFS shares for Windows and Linux clients, including group-based write access, service startup, host firewall rules, and persistent client mounts.</li>
             </ul>
-          </section>
+          </div></details></section>
 
           <section id="web-logging">
-            <h2>Web services and centralized logging</h2>
+            <h2>Web services and centralized logging</h2><details class="technical-detail"><summary>Web hosting and logging configuration</summary><div class="technical-detail-body">
             <p>
               I deployed Apache on Rocky Linux, hosted multiple name-based virtual sites from one
               server, and connected them to Windows DNS with A and CNAME records. I generated a
@@ -206,7 +206,7 @@
               received messages containing the client hostname. A cron job repeated the event on
               a schedule to validate both automation and log delivery.
             </p>
-          </section>
+          </div></details></section>
 
           <section id="validation">
             <h2>Validation and troubleshooting</h2>
@@ -229,22 +229,7 @@
             </p>
           </section>
 
-          <section id="security">
-            <h2>Security judgment</h2>
-            <p>
-              Some exercises were useful for understanding protocols but should not be copied
-              directly into production. A real deployment should use supported operating systems,
-              CA-issued certificates, encrypted mail protocols, least-privilege access tokens,
-              restrictive NFS export options, and SELinux in enforcing mode. Anonymous or
-              unencrypted legacy services should be removed rather than treated as portfolio
-              strengths.
-            </p>
-            <p>
-              The durable security lessons were centralized identity, group-based authorization,
-              controlled firewall openings, configuration validation, resilient storage,
-              centralized logs, and repeatable administration with version-controlled scripts.
-            </p>
-          </section>
+          <section id="security"><h2>Security considerations</h2><p>The lab demonstrated centralized identity, group-based authorization, controlled firewall openings, resilient storage and centralized logging. For production environments, I would apply supported platforms, encrypted protocols, least privilege, trusted certificates and enforcing SELinux policies.</p></section>
 
           <section id="skills">
             <h2>Skills demonstrated</h2>

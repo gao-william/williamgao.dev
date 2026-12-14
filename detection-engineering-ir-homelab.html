@@ -36,24 +36,7 @@
         <p class="page-intro">Built an isolated security lab to monitor Windows endpoints and firewall traffic. I verified that events reached Wazuh and triggered custom alerts for suspicious PowerShell activity and selected ICMP traffic.</p>
       </header>
 
-      <dl class="project-facts" aria-label="Project facts">
-        <div>
-          <dt>Topology</dt>
-          <dd>pfSense, DC01, SIEM01, and WIN11-01</dd>
-        </div>
-        <div>
-          <dt>Monitored LAN</dt>
-          <dd>Isolated 10.10.10.0/24 network</dd>
-        </div>
-        <div>
-          <dt>Identity</dt>
-          <dd>Windows Server 2025 AD DS and DNS</dd>
-        </div>
-        <div>
-          <dt>Detection path</dt>
-          <dd>Sysmon and pfSense to Wazuh</dd>
-        </div>
-      </dl>
+      <dl class="project-facts" aria-label="Project facts"><div><dt>Outcome</dt><dd>2 custom detections validated</dd></div><div><dt>Telemetry</dt><dd>Windows Sysmon &amp; pfSense</dd></div><div><dt>SIEM</dt><dd>Wazuh</dd></div><div><dt>Environment</dt><dd>Segmented VMware lab</dd></div></dl>
 
       
 
@@ -75,9 +58,9 @@
             
             
             
-            <a href="#scope">Scope and safety</a>
+            <a href="#scope">Testing scope</a>
             <a href="#decisions">Engineering decisions</a>
-            <a href="#lessons">Lessons and future work</a>
+            <a href="#lessons">Detection engineering approach</a>
             <a href="#skills">Skills demonstrated</a>
           </nav>
         </aside>
@@ -146,8 +129,7 @@
             <h2>Validation chain and selected evidence</h2>
             <p>
               I validated the network detection with a single ICMP request from ATTACK01 to
-              WIN11-01. The request succeeded only because it matched the narrow pfSense and Windows
-              firewall rules. pfSense recorded the pass decision, forwarded the event to SIEM01, and
+              WIN11-01. The request matched the configured pfSense and Windows firewall rules. pfSense recorded the pass decision, forwarded the event to SIEM01, and
               Wazuh rule 100102 produced the expected alert with source
               <span class="command-inline">10.10.30.10</span> and destination
               <span class="command-inline">10.10.10.101</span>.
@@ -254,7 +236,7 @@
         </ol>
       </section></details></section>
 <section id="identity">
-            <h2>Identity and DNS</h2>
+            <h2>Identity and DNS</h2><details class="technical-detail"><summary>Domain and DNS configuration evidence</summary><div class="technical-detail-body">
             <p>
               DC01 runs Windows Server 2025 as the first domain controller for
               <span class="command-inline">lab.williamgao.dev</span>. I installed AD DS and
@@ -277,10 +259,10 @@
                 serving the records and shares required for normal domain operation.
               </figcaption>
             </figure>
-          </section>
+          </div></details></section>
 
           <section id="endpoint">
-            <h2>Endpoint controls</h2>
+            <h2>Endpoint controls</h2><details class="technical-detail"><summary>Endpoint audit policy evidence</summary><div class="technical-detail-body">
             <p>
               I used Group Policy to apply security settings to WIN11-01. A workstation security
               group was added to the endpoint's local Administrators group, and advanced audit
@@ -302,7 +284,7 @@
                 Endpoint verification showed process, logon, and PowerShell auditing applied as intended.
               </figcaption>
             </figure>
-          </section>
+          </div></details></section>
 
           <section id="pipeline">
             <h2>Detection pipeline</h2>
@@ -322,7 +304,7 @@
           </section>
 
           <section id="siem">
-            <h2>SIEM deployment</h2>
+            <h2>SIEM deployment</h2><details class="technical-detail"><summary>Agent connectivity and ingested Sysmon event</summary><div class="technical-detail-body">
             <p>
               SIEM01 runs Ubuntu 24.04 LTS with Wazuh 4.14.7. I deployed the Wazuh manager,
               Indexer, and Dashboard, confirmed the dashboard's API connection, and enrolled
@@ -344,7 +326,7 @@
                 loading="lazy" />
               <figcaption>A controlled Sysmon file-creation event from WIN11-01 appears in the Wazuh archives index with the target filename and originating process.</figcaption>
             </figure>
-          </section>
+          </div></details></section>
 
           
 
@@ -362,38 +344,9 @@
             </ul>
           </section>
 
-          <section id="scope">
-            <h2>Scope, safety, and current limitations</h2>
-            <p>
-              This is an isolated lab, not a production environment. Testing to date is limited to
-              a narrowly scoped ICMP echo validation from ATTACK01 to WIN11-01. No exploitation,
-              credential attacks, lateral movement, persistence testing, or broader offensive
-              activity has been performed.
-            </p>
-            <p>
-              The ICMP rule is intentionally restrictive: it names one source, one destination,
-              and one protocol. The existing screenshots show the connectivity, firewall decision,
-              and Wazuh alert, but no retained packet capture explicitly documents the UDP/514
-              syslog handoff. Future evidence will add synchronized timestamps or a packet capture
-              for a single end-to-end trace.
-            </p>
-          </section>
+          <section id="scope"><h2>Testing scope</h2><p>I generated controlled PowerShell and ICMP activity inside the isolated virtual lab, then verified the resulting alerts. The screenshots document each stage of the network validation path; they were captured separately rather than as a timestamp-correlated packet trace.</p></section>
 
-          <section id="lessons">
-            <h2>Lessons learned and future scenarios</h2>
-            <p>
-              The lab reinforced that a working agent or a permitted firewall rule is not the final
-              result. The useful outcome is a validated, explainable alert with the fields an
-              analyst needs to investigate. It also showed the importance of testing each handoff
-              in a logging pipeline instead of assuming data is available because a service reports
-              healthy.
-            </p>
-            <p>
-              Next, I plan to add controlled ATTACKNET scenarios, detection tuning, MITRE ATT&amp;CK
-              coverage notes, alert triage, and documented containment decisions. Those are future
-              goals and are not represented as completed skills on this page.
-            </p>
-          </section>
+          <section id="lessons"><h2>Detection engineering approach</h2><p>A useful detection requires more than an installed agent or a firewall rule. I validated the source event, collection path, rule match, and searchable alert fields so an analyst could understand what happened and where.</p></section>
 
           <section id="skills">
             <h2>Skills demonstrated</h2>

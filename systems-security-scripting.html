@@ -60,12 +60,13 @@
           <p>On this page</p>
           <nav>
             <a href="#overview">Collection overview</a>
+<a href="#attacker-report">Failed-login analyzer</a>
             <a href="#ping-test">Network connectivity tester</a>
             <a href="#system-report">System inventory report</a>
             <a href="#shortcut">Symbolic-link manager</a>
-            <a href="#attacker-report">Failed-login analyzer</a>
+            
             <a href="#practices">Shared engineering practices</a>
-            <a href="#improvements">What I would improve</a>
+            <a href="#improvements">Security automation practices</a>
             <a href="#skills">Skills demonstrated</a>
           </nav>
         </aside>
@@ -111,10 +112,47 @@
               </table>
             </div>
           </section>
+<section id="attacker-report">
+            <p class="section-kicker">04 / Security log analysis</p>
+            <h2>Failed-login source analyzer</h2>
+            <p>
+              <span class="command-inline">attacker_report.py</span> reads an exported syslog,
+              extracts IPv4 sources from failed SSH password messages, counts attempts by source,
+              and reports only addresses that meet a ten-attempt review threshold.
+            </p>
+            <ol class="method-list">
+              <li>
+                <strong>Usage</strong>
+                Reduce a long authentication log into a short list of repeat sources that deserve
+                investigation, with the report date and attempt count preserved.
+              </li>
+              <li>
+                <strong>Implementation</strong>
+                A compiled regular expression extracts the address following
+                <span class="command-inline">Failed password ... from</span>.
+                <span class="command-inline">collections.Counter</span> aggregates attempts, a
+                list comprehension applies the threshold, and a deterministic sort orders the
+                output by count and IP.
+              </li>
+              <li>
+                <strong>Enrichment and failure handling</strong>
+                GeoIP lookup is optional: the script enables country information when the module
+                is available and reports Unknown otherwise. It also exits with a clear message
+                when <span class="command-inline">syslog.log</span> is missing.
+              </li>
+            </ol>
+            <ul class="skill-tags" aria-label="Failed-login analyzer skills">
+              <li>Authentication logs</li>
+              <li>Regex parsing</li>
+              <li>Frequency analysis</li>
+              <li>GeoIP enrichment</li>
+              <li>Security reporting</li>
+            </ul>
+          </section>
 
           <section id="ping-test">
             <p class="section-kicker">01 / Network diagnostics</p>
-            <h2>Network connectivity tester</h2>
+            <h2>Network connectivity tester</h2><details class="technical-detail"><summary>Network diagnostic implementation</summary><div class="technical-detail-body">
             <p>
               <span class="command-inline">ping_test.py</span> provides a menu for checking the
               default route, local gateway reachability, remote IP reachability, and DNS name
@@ -148,11 +186,11 @@
               <li>Socket programming</li>
               <li>Timeout handling</li>
             </ul>
-          </section>
+          </div></details></section>
 
           <section id="system-report">
             <p class="section-kicker">02 / System inventory</p>
-            <h2>Linux system inventory report</h2>
+            <h2>Linux system inventory report</h2><details class="technical-detail"><summary>Host inventory implementation</summary><div class="technical-detail-body">
             <p>
               <span class="command-inline">system_report.py</span> gathers network, operating
               system, storage, processor, and memory information into one timestamped report. It
@@ -192,11 +230,11 @@
               <li>Data normalization</li>
               <li>Pathlib</li>
             </ul>
-          </section>
+          </div></details></section>
 
           <section id="shortcut">
             <p class="section-kicker">03 / Filesystem automation</p>
-            <h2>Symbolic-link manager</h2>
+            <h2>Symbolic-link manager</h2><details class="technical-detail"><summary>Filesystem utility implementation</summary><div class="technical-detail-body">
             <p>
               <span class="command-inline">shortcut.py</span> wraps symbolic-link operations in a
               menu-driven interface. It can create a Desktop link to an existing file, delete a
@@ -232,45 +270,9 @@
               <li>Defensive deletion</li>
               <li>Python type hints</li>
             </ul>
-          </section>
+          </div></details></section>
 
-          <section id="attacker-report">
-            <p class="section-kicker">04 / Security log analysis</p>
-            <h2>Failed-login source analyzer</h2>
-            <p>
-              <span class="command-inline">attacker_report.py</span> reads an exported syslog,
-              extracts IPv4 sources from failed SSH password messages, counts attempts by source,
-              and reports only addresses that meet a ten-attempt review threshold.
-            </p>
-            <ol class="method-list">
-              <li>
-                <strong>Usage</strong>
-                Reduce a long authentication log into a short list of repeat sources that deserve
-                investigation, with the report date and attempt count preserved.
-              </li>
-              <li>
-                <strong>Implementation</strong>
-                A compiled regular expression extracts the address following
-                <span class="command-inline">Failed password ... from</span>.
-                <span class="command-inline">collections.Counter</span> aggregates attempts, a
-                list comprehension applies the threshold, and a deterministic sort orders the
-                output by count and IP.
-              </li>
-              <li>
-                <strong>Enrichment and failure handling</strong>
-                GeoIP lookup is optional: the script enables country information when the module
-                is available and reports Unknown otherwise. It also exits with a clear message
-                when <span class="command-inline">syslog.log</span> is missing.
-              </li>
-            </ol>
-            <ul class="skill-tags" aria-label="Failed-login analyzer skills">
-              <li>Authentication logs</li>
-              <li>Regex parsing</li>
-              <li>Frequency analysis</li>
-              <li>GeoIP enrichment</li>
-              <li>Security reporting</li>
-            </ul>
-          </section>
+          
 
           <section id="practices">
             <h2>Shared engineering practices</h2>
@@ -283,22 +285,7 @@
             </ul>
           </section>
 
-          <section id="improvements">
-            <h2>What I would improve</h2>
-            <p>
-              The scripts work as focused learning tools, but I would make the next version easier
-              to test and reuse. I would replace hard-coded targets, filenames, and thresholds
-              with <span class="command-inline">argparse</span> options; narrow broad exception
-              handlers; add IPv6 and multi-interface support; and produce JSON or CSV alongside
-              terminal output.
-            </p>
-            <p>
-              I would also add automated tests using mocked subprocess results, temporary
-              filesystems, and authentication-log fixtures. For the log analyzer, I would validate
-              addresses with <span class="command-inline">ipaddress</span>, support multiple SSH
-              failure formats, cache GeoIP results, and make the review threshold configurable.
-            </p>
-          </section>
+          <section id="improvements"><h2>Security automation practices</h2><p>The tools reinforced the value of focused diagnostics, input validation, predictable error handling and actionable output. The failed-login analyzer in particular turned raw authentication events into a prioritized list for review.</p></section>
 
           <section id="skills">
             <h2>Skills demonstrated</h2>

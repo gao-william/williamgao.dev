@@ -87,7 +87,7 @@
 
           <section id="parser">
             <p class="section-kicker">Parser working</p>
-            <h2>Case-sensitive command validation</h2>
+            <h2>Case-sensitive command validation</h2><details class="technical-detail"><summary>Command validation implementation and test</summary><div class="technical-detail-body">
             <p>
               I started with a console parser that read one line at a time, split it into tokens,
               and compared the first token against an allowlist of exact, case-sensitive FML
@@ -111,11 +111,11 @@
                 unknown commands, and invalid subcommand values.
               </figcaption>
             </figure>
-          </section>
+          </div></details></section>
 
           <section id="history">
             <p class="section-kicker">Valid commands recorded</p>
-            <h2>Heap-backed command history</h2>
+            <h2>Heap-backed command history</h2><details class="technical-detail"><summary>Memory management and history test</summary><div class="technical-detail-body">
             <p>
               I added a singly linked list whose nodes stored heap-allocated copies of successfully
               parsed commands. Invalid syntax never entered the history. The
@@ -138,7 +138,7 @@
                 and <span class="command-inline">upload</span> commands; rejected inputs were not recorded.
               </figcaption>
             </figure>
-          </section>
+          </div></details></section>
 
           <section id="integrity">
             <p class="section-kicker">History made tamper-evident</p>
@@ -210,7 +210,7 @@
 
           <section id="dll">
             <p class="section-kicker">Hashing separated from the parser</p>
-            <h2>Runtime-loaded Windows DLL</h2>
+            <h2>Runtime-loaded Windows DLL</h2><details class="technical-detail"><summary>DLL loading and validation evidence</summary><div class="technical-detail-body">
             <p>
               I moved the IV and hash implementation into
               <span class="command-inline">fmlhash.dll</span> and exported
@@ -235,7 +235,7 @@
                 commands entered history, and validation succeeded.
               </figcaption>
             </figure>
-          </section>
+          </div></details></section>
 
           <section id="tcp">
             <p class="section-kicker">Parser exposed as a service</p>
