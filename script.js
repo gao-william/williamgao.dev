@@ -41,6 +41,11 @@ const projectPages = [
     href: "systembc-malware-analysis.html",
   },
   {
+    slug: "enterprise-network-services",
+    title: "Enterprise network services",
+    href: "enterprise-network-services.html",
+  },
+  {
     slug: "stack-buffer-overflow",
     title: "Stack-based buffer overflow",
     href: "stack-buffer-overflow.html",

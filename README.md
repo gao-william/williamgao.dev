@@ -5,7 +5,7 @@ A recruiter-first cybersecurity portfolio using static HTML, CSS and JavaScript.
 ## Pages
 - Home: short introduction, career focus, selected work, education and contact links.
 - Experience: professional accomplishments and internship projects.
-- Projects: professional, independent and academic work, with ten detailed case studies.
+- Projects: professional, independent and academic work, with eleven detailed case studies.
 - Resume: `assets/William-Gao-Resume.pdf`.
 - About: supplementary background.
 
@@ -15,7 +15,7 @@ A recruiter-first cybersecurity portfolio using static HTML, CSS and JavaScript.
 - Use the relevant project repositories and branches, including demo branches, as evidence.
 - Keep team attribution accurate. Avoid incidental team-size wording and unnecessary disclaimers, but do not claim unverified production deployment, model training or outcomes.
 - Only publish approved, sanitized materials. Application screenshots must use synthetic data; never copy private source code, credentials, company/customer records or real HR documents to this public repository. Obtain any necessary employer approval for branded screenshots.
-- Keep resume and site facts aligned; verify the resume PDF before replacing it.
+- Keep resume and site facts aligned; verify the resume PDF before replacing it. Use present-tense employment dates only while the role is ongoing, and retain completed positions in Experience rather than making them part of the homepage identity.
 
 ## Maintenance and preview
 - Keep changes on the preview branch and review the Cloudflare preview before merging into main. Preserve recovery branches.
