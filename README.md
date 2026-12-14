@@ -23,3 +23,5 @@ A recruiter-first cybersecurity portfolio using static HTML, CSS and JavaScript.
 - Update project index and the pagination array in `script.js` together.
 - For a local preview, extract the entire repository and run `python -m http.server 8000` from its root; open http://localhost:8000.
 - Cloudflare Workers serves the static site using `wrangler.jsonc`; `.assetsignore` limits the published assets.
+
+Editorial rule: Lead with the problem, individual contribution and verified outcome in plain English. Explain technical terms through the decisions they support. Keep detailed architecture and testing accessible in optional sections; avoid keyword dumping, duplicate metrics and promotional claims. Preserve original project evidence and distinguish real internal use from server deployment.

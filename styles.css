@@ -955,3 +955,14 @@ p {
   .project-preview-label .project-date { margin-top: 2px; }
   .project-toc nav { gap: 8px 12px; }
 }
+
+/* Keep interview-level detail accessible without overwhelming the first read. */
+.case-study .demo-note { font-size: .87rem; border-left: 2px solid var(--line); padding-left: 12px; }
+.technical-detail { margin: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.technical-detail summary { cursor: pointer; padding: 13px 0; color: var(--text); font-size: .93rem; font-weight: 600; }
+.technical-detail summary:hover { color: var(--accent); }
+.technical-detail summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.technical-detail-body { padding-bottom: 14px; }
+.technical-detail-body > p:first-child { margin-top: 0; }
+.case-study ol { padding-left: 22px; }
+.case-study ol li + li { margin-top: 10px; }
