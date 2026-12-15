@@ -140,25 +140,10 @@
               separate times, so they document a validated path rather than one packet-level,
               timestamp-correlated trace.
             </p>
-            <figure class="project-figure narrow-figure">
-              <img
-                src="assets/homelab-attack01-icmp-validation.png"
-                alt="Kali terminal showing successful ICMP echo replies from WIN11-01"
-              />
-              <figcaption>
-                ATTACK01 reached WIN11-01 using the intentionally allowed ICMP validation path.
-              </figcaption>
-            </figure>
-            <figure class="project-figure narrow-figure">
-              <img
-                src="assets/homelab-pfsense-icmp-pass-log.png"
-                alt="pfSense firewall log showing the allowed ICMP connection from 10.10.30.10 to 10.10.10.101"
-              />
-              <figcaption>
-                FW01 recorded the pass decision with the expected ATTACKNET source and LABNET destination.
-              </figcaption>
-            </figure>
-            <figure class="project-figure">
+            
+            
+            
+          <figure class="project-figure">
               <img
                 src="assets/homelab-pfsense-rule-100102.png"
                 alt="Wazuh Discover showing custom rule 100102 alerts for ICMP traffic from ATTACK01 to WIN11-01"
@@ -166,8 +151,23 @@
               <figcaption>
                 Rule 100102 converted the allowed pfSense event into a searchable Wazuh alert with source, destination, severity, and rule context.
               </figcaption>
-            </figure>
-          </section>
+            </figure><details class="technical-detail"><summary>Connectivity and firewall log evidence</summary><div class="technical-detail-body"><figure class="project-figure narrow-figure">
+              <img
+                src="assets/homelab-attack01-icmp-validation.png"
+                alt="Kali terminal showing successful ICMP echo replies from WIN11-01"
+              />
+              <figcaption>
+                ATTACK01 reached WIN11-01 using the intentionally allowed ICMP validation path.
+              </figcaption>
+            </figure><figure class="project-figure narrow-figure">
+              <img
+                src="assets/homelab-pfsense-icmp-pass-log.png"
+                alt="pfSense firewall log showing the allowed ICMP connection from 10.10.30.10 to 10.10.10.101"
+              />
+              <figcaption>
+                FW01 recorded the pass decision with the expected ATTACKNET source and LABNET destination.
+              </figcaption>
+            </figure></div></details></section>
 
           <section id="architecture">
             <h2>Architecture and scope</h2>

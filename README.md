@@ -25,3 +25,5 @@ A recruiter-first cybersecurity portfolio using static HTML, CSS and JavaScript.
 - Cloudflare Workers serves the static site using `wrangler.jsonc`; `.assetsignore` limits the published assets.
 
 Editorial rule: Lead with the problem, individual contribution and verified outcome in plain English. Explain technical terms through the decisions they support. Keep detailed architecture and testing accessible in optional sections; avoid keyword dumping, duplicate metrics and promotional claims. Preserve original project evidence and distinguish real internal use from server deployment.
+
+Evidence selection: use authentic synthetic-data demo screens for application case studies and actual cropped/redacted workflow evidence for project intake. A screenshot must demonstrate the neighboring claim, not merely add decoration. Use optional detail sections for alternate views and supporting validation; do not repeat light/dark captures of the same feature. Label supplied coursework diagrams as supplied scenario evidence. Leave outdated firewall screenshots and known defective demo views unreferenced. Preserve original source repositories and recovery branches.

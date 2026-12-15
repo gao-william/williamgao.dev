@@ -966,3 +966,10 @@ p {
 .technical-detail-body > p:first-child { margin-top: 0; }
 .case-study ol { padding-left: 22px; }
 .case-study ol li + li { margin-top: 10px; }
+
+/* Keep smaller evidence captures at readable native proportions. */
+.project-figure.evidence-compact, .project-figure.phone-figure { margin-inline: 0; }
+.evidence-compact img { width: auto; max-width: 100%; height: auto; }
+.phone-figure img { width: min(100%, 390px); height: auto; }
+.case-study > section { min-width: 0; }
+.project-facts > div { min-width: 0; overflow-wrap: break-word; }
